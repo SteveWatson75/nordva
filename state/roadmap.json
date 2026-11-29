@@ -309,10 +309,12 @@
         "npm run verify:full: passed locally; 41 unit tests (5 new generator tests), 1 PostgreSQL 14.4 integration test, 1 Chromium end-to-end test; build, lint, types, state validation, secret scan and audit passed",
         "Seeded mulberry32 generator covers 108 styles, 3-5 sizes and 2-3 colours per style, SE/DE/GB markets, prices/costs, inventory, weekly sales, promotions, aggregate segments and simulated campaigns; repeated seeds are byte-identical (dataset sha256 c7a3065b8d65a7b3...)",
         "Seed/reset commands verified end to end: npx tsx scripts/synthetic-data.ts seed|reset; generated output is gitignored and reset removes only known artifacts. npm script aliases deferred to D04 (protected package.json)",
-        "Implementation committed on feature branch and PR #2 created for owner review; no merge performed."
+        "Implementation committed on feature branch and PR #2 created for owner review; no merge performed.",
+        "2026-11-29: owner merged PR #2 (merge commit 6f0f8a2aeae0c60947f630b5aa02e7971731f812); no autonomous merge performed. PR checks passed: Foundation CI verify runs and read-only diff evidence.",
+        "Foundation CI passed on merged main: https://github.com/SteveWatson75/nordva/actions/runs/46273291161. Evidence reconciled against the actual merged commit before selecting P02-03."
       ],
       "implementationCommit": "d7c080dd492345284a3f626f2a6ab0f79513c2de",
-      "mergedCommit": null
+      "mergedCommit": "6f0f8a2aeae0c60947f630b5aa02e7971731f812"
     },
     {
       "id": "P02-03",
