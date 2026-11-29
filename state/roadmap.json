@@ -300,7 +300,7 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "awaiting_review",
+      "status": "completed",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
