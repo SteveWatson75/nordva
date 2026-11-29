@@ -2,7 +2,7 @@
 
 `src/domain/retail/schema.ts` defines strict runtime schemas for product styles, size/colour SKUs, market inventory, weekly sales, prices/costs, existing promotions, aggregate audiences and simulated historical campaign results. Domain validation has no Mastra, model, network or database dependency.
 
-`data/synthetic/schema-fixture.json` is a deliberately small, static schema fixture: three styles, four SKUs and three markets. It serves fast contract tests and is not the >=100-style dataset. The reproducible seeded generator is P02-02 and is documented below; the full difficult-scenario expectation suite is P02-03 and is not represented as complete by this change.
+`data/synthetic/schema-fixture.json` is a deliberately small, static schema fixture: three styles, four SKUs and three markets. It serves fast contract tests and is not the >=100-style dataset. The reproducible seeded generator is P02-02 and is documented below; the difficult-scenario expectation suite is P02-03 and is documented after it.
 
 ## Seeded generator and seed/reset commands (P02-02)
 
@@ -14,6 +14,23 @@ Commands (package.json is a protected governance file, so npm script aliases awa
 - `npx tsx scripts/synthetic-data.ts reset [--out DIR]` deletes exactly those two generated files and is idempotent; nothing else is ever removed.
 
 Generated artifacts are gitignored and reproducible from the seed alone. The manifest deliberately contains no wall-clock fields so repeated seeds are byte-identical. The generator emits healthy-margin prices and observed zero-sale weeks by default; deliberately difficult scenarios (negative margin, size gaps, stale records and similar) are P02-03 fixtures with expected outcomes, not generator defaults.
+
+## Difficult scenario contract (P02-03)
+
+`src/domain/scenarios/contract.ts` defines strict schemas for scenario cases and expectations; `src/domain/scenarios/cases.ts` builds the deterministic, hand-tuned cases required by docs/project-brief.md §P02. Each case carries a focused mini dataset (as-of 2026-11-29T12:00:00Z, shared completed sales weeks) plus machine-readable expectations that later deterministic phases must satisfy. Focused fixtures are used instead of bulk-dataset injection so each expected outcome is unambiguous.
+
+| Scenario                   | Defining property                                                 | Expected outcomes                                                                                                                     |
+| -------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `high_stock_high_velocity` | 400 units at 80 sold/week: high absolute stock, ~5 weeks of stock | `must_not_classify_overstock`                                                                                                         |
+| `seasonal_overstock`       | Spring/summer style, 600 units, sales declining to 2/week         | `must_classify_overstock`                                                                                                             |
+| `zero_sales`               | Explicit observed zero units for the latest 9 weeks               | `must_handle_zero_sales_safely`                                                                                                       |
+| `size_gap`                 | XS-XL offered, stock only for S/M/L                               | `must_flag_incomplete_sizes` (S/M/L available, XS/XL missing) and `must_reject_commercial_option` with `incomplete_size_availability` |
+| `negative_margin`          | 10% promotion drives net price (9,000) below unit cost (9,500)    | `must_reject_commercial_option` with `negative_margin`                                                                                |
+| `campaign_conflict`        | Active promotion covers the SKU at as-of                          | `must_reject_commercial_option` with `active_campaign_conflict`                                                                       |
+| `stale_inventory`          | Stock observation 45 days old while sales continue                | `must_flag_stale_inventory` and `must_reject_commercial_option` with `stale_inventory`                                                |
+| `invalid_records`          | Quarantined empty name, missing category and orphan SKU examples  | `must_reject_record` with the validator's actual reason codes (`too_small`, `invalid_value`, `unknown_product`)                       |
+
+Expectations state direction and machine-readable reason codes only. Numeric thresholds (target weeks, freshness limits, minimum margins) remain explicit P03/P04 configuration per docs/business-rules.md, never model choices. Invalid records stay quarantined: they never enter analysis and each must fail `validateRetailDataset` with its recorded reason. P03/P04 regression suites consume these cases and must not weaken their expectations.
 
 ## Assumptions
 
@@ -38,3 +55,5 @@ Verification: `npm run verify` includes the unit contract suite. Normal tests an
 Local result on 2026-11-29: `npm run verify:full` passed with 36 unit tests, one PostgreSQL integration test and one essential browser test; dependency audit reported zero vulnerabilities. The local database version was PostgreSQL 14.4. GitHub CI and task review status are recorded in state/progress.md, separately from local evidence.
 
 Local result on 2026-11-29 (P02-02): `npm run verify:full` passed with 41 unit tests (including 5 seeded-generator tests), one PostgreSQL 14.4 integration test and one Chromium test; dependency audit reported zero vulnerabilities. Repeated `seed` runs produced byte-identical dataset files with matching manifest SHA-256.
+
+Local result on 2026-11-29 (P02-03): `npm run verify:full` passed with 49 unit tests (including 8 scenario-contract tests), one PostgreSQL 14.4 integration test and one Chromium test; dependency audit reported zero vulnerabilities. Expected invalid-record rejection reasons were probed against the actual validator output, not assumed.
