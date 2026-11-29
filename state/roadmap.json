@@ -141,13 +141,16 @@
         "npm run typecheck",
         "npm run build"
       ],
-      "status": "pending",
+      "status": "completed",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
       "pullRequest": null,
-      "completionEvidence": [],
-      "implementationCommit": null,
+      "completionEvidence": [
+        "npm ci: passed clean lockfile install",
+        "npm run format:check, lint, typecheck, build: passed; TypeScript 6.0.3 chosen for ESLint compatibility"
+      ],
+      "implementationCommit": "7bd3a207f18767079995dc59811aa2c02f583178",
       "mergedCommit": null
     },
     {
@@ -162,13 +165,16 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run state:validate", "npm test"],
-      "status": "pending",
+      "status": "completed",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
       "pullRequest": null,
-      "completionEvidence": [],
-      "implementationCommit": null,
+      "completionEvidence": [
+        "npm run state:validate: passed, 38 tasks / 12 phases",
+        "Unit tests passed for graph validity, selection, foundation gate, authority restrictions and exclusive claims"
+      ],
+      "implementationCommit": "7bd3a207f18767079995dc59811aa2c02f583178",
       "mergedCommit": null
     },
     {
@@ -183,13 +189,17 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "pending",
+      "status": "completed",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
       "pullRequest": null,
-      "completionEvidence": [],
-      "implementationCommit": null,
+      "completionEvidence": [
+        "npm run secrets:check and guardrails:check: passed",
+        "npm audit --audit-level=moderate: zero vulnerabilities",
+        "CI/review configuration prepared; remote enforcement not active because no remote/owner identity was supplied"
+      ],
+      "implementationCommit": "7bd3a207f18767079995dc59811aa2c02f583178",
       "mergedCommit": null
     },
     {
@@ -208,15 +218,18 @@
         "npm run test:integration",
         "npm run smoke"
       ],
-      "status": "pending",
+      "status": "completed",
       "attemptCount": 1,
       "blocker": null,
       "issue": null,
       "pullRequest": null,
       "completionEvidence": [
-        "Initial typecheck exposed API option mismatches; repair 1 uses installed declarations, not casts."
+        "Initial typecheck exposed API option mismatches; repair 1 uses installed declarations, not casts.",
+        "npm run db:generate and db:migrate: passed",
+        "npm run test:integration: 1 passed, actual PostgreSQL 14.4; migrations applied twice and Mastra store/workflow verified",
+        "npm run smoke: actual Mastra workflow plus offline agent passed; deterministic Mastra scorer tests passed"
       ],
-      "implementationCommit": null,
+      "implementationCommit": "7bd3a207f18767079995dc59811aa2c02f583178",
       "mergedCommit": null
     },
     {
@@ -231,13 +244,18 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "pending",
+      "status": "awaiting_review",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
       "pullRequest": null,
-      "completionEvidence": [],
-      "implementationCommit": null,
+      "completionEvidence": [
+        "npm run verify:full: exit 0; 14 unit, 1 database integration and 1 Playwright test passed",
+        "docs/verification.md records limitations and all required handover details",
+        "Initial local main commit 7bd3a207f18767079995dc59811aa2c02f583178; no GitHub PR/merge claimed",
+        "Owner foundation approval pending D01; Compose/PostgreSQL 17 and GitHub checks remain externally unverified"
+      ],
+      "implementationCommit": "7bd3a207f18767079995dc59811aa2c02f583178",
       "mergedCommit": null
     },
     {

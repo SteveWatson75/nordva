@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "project": "retail-campaign-intelligence",
-  "status": "active",
+  "status": "awaiting_foundation_approval",
   "currentPhase": "P01",
   "activeTask": null,
   "execution": {
@@ -18,7 +18,7 @@
   },
   "foundationApproved": false,
   "blockedTasks": [],
-  "pendingOwnerDecisions": [],
-  "lastCompletedTask": null,
-  "lastVerifiedCommit": null
+  "pendingOwnerDecisions": ["D01"],
+  "lastCompletedTask": "P01-04",
+  "lastVerifiedCommit": "7bd3a207f18767079995dc59811aa2c02f583178"
 }

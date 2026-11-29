@@ -1,3 +1,9 @@
 # Execution history
 
-2026-11-29 — Initial P01 bootstrap authorised by the supplied brief. Empty workspace, no Git remote. Official Mastra documentation consulted; package types checked. Verification in progress. P02 remains gated pending explicit owner foundation approval.
+2026-11-29 — P01 bootstrap created from an empty workspace. Official Mastra docs and installed types consulted; SDK 1.86.0 with supported workflow, Agent v2 mock, PostgreSQL storage, observability exporter and deterministic scorer. Exact dependencies and lockfile; TypeScript 6 chosen for ESLint compatibility. Scoped patched esbuild override resolves a transitive Drizzle Kit advisory (zero audit findings after npm ci).
+
+Verification: `npm run verify:full` exited 0. Format, ESLint, strict types, 14 unit tests, state validation (38 tasks/12 phases), secret scan, local guardrails, Vite production build, real Mastra smoke, Drizzle migration, 1 real PostgreSQL integration test and 1 Chromium end-to-end test passed. Native isolated PostgreSQL 14.4 used because Docker daemon access failed; Compose/PostgreSQL 17 and remote CI remain unverified. Initial SDK typecheck failures repaired using supported option locations; repair count persisted in P01-04. Secret scanning is pattern based, not proof that arbitrary secrets can never be committed.
+
+Code baseline: 7bd3a207f18767079995dc59811aa2c02f583178 (local main; no remote/PR/merge). P01-01 through P01-04 completed with evidence; P01-05 awaits owner review. No protected change approval is inferred from finishing implementation. `foundationApproved=false`, all paid/external-write/merge permissions remain false, approved budget zero. No campaign features or real integrations were built.
+
+Next action: owner review D01 per the brief. Optional D02 supplies GitHub destination/identity for externally enforced protections. After explicit approval, record the gate and P01-05 completion, then P02-01 becomes the next feature task. Resume: `npm run resume` from this repository; no eligible task should be reported while approval is pending. See docs/verification.md for evidence, architectural trade-offs and limitations.
