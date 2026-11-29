@@ -244,8 +244,8 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "awaiting_review",
-      "attemptCount": 0,
+      "status": "completed",
+      "attemptCount": 1,
       "blocker": null,
       "issue": null,
       "pullRequest": null,
@@ -253,7 +253,9 @@
         "npm run verify:full: exit 0; 14 unit, 1 database integration and 1 Playwright test passed",
         "docs/verification.md records limitations and all required handover details",
         "Initial local main commit 7bd3a207f18767079995dc59811aa2c02f583178; no GitHub PR/merge claimed",
-        "Owner foundation approval pending D01; Compose/PostgreSQL 17 and GitHub checks remain externally unverified"
+        "Owner foundation approval pending D01; Compose/PostgreSQL 17 and GitHub checks remain externally unverified",
+        "2026-11-29: owner explicitly approved the P01 foundation and supplied https://github.com/SteveWatson75/nordva.git. Approval settles the foundation review; no merge, paid-execution or protection-setting permission granted.",
+        "Approval-transition repair 1: explicitly initialise the unapproved test fixture; preserve every existing gate assertion."
       ],
       "implementationCommit": "7bd3a207f18767079995dc59811aa2c02f583178",
       "mergedCommit": null

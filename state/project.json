@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "project": "retail-campaign-intelligence",
-  "status": "awaiting_foundation_approval",
-  "currentPhase": "P01",
+  "status": "active",
+  "currentPhase": "P02",
   "activeTask": null,
   "execution": {
     "mode": "bounded-autonomous",
@@ -16,9 +16,9 @@
     "currency": "USD",
     "approvedPaidBudget": 0
   },
-  "foundationApproved": false,
+  "foundationApproved": true,
   "blockedTasks": [],
-  "pendingOwnerDecisions": ["D01"],
-  "lastCompletedTask": "P01-04",
+  "pendingOwnerDecisions": [],
+  "lastCompletedTask": "P01-05",
   "lastVerifiedCommit": "7bd3a207f18767079995dc59811aa2c02f583178"
 }

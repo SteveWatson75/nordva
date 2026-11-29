@@ -84,7 +84,7 @@ Follow the deterministic selection in src/state/policy.ts. The execution loop is
 
 Initial bootstrap is authorised by the brief. After foundation approval, changes to AGENTS.md, .github/workflows/, .github/CODEOWNERS, docs/security.md, scripts/guardrails/, src/security/, src/state/, scripts/resume.ts, tests/unit/state.test.ts, tests/unit/security.test.ts, state/project.json and package.json require explicit owner approval. The project state file is protected because it contains authority/budget flags. Routine task progress belongs in roadmap.json and progress.md; project status changes need approval.
 
-The bootstrap gate is intentionally closed. Owner approval must be recorded explicitly before any P02 work. Do not approve it yourself. No paid models, real campaigns, cloud provisioning, production data, automatic merging or permission expansion. Model/retail agents cannot approve actions. Human campaign approval is separate from development foundation approval.
+The owner explicitly approved the foundation on 2026-11-29 and selected https://github.com/SteveWatson75/nordva.git. That approval authorises recording the foundation gate and continuing approved roadmap tasks. Future protected changes still require explicit owner approval. No paid models, real campaigns, cloud provisioning, production data, automatic merging or permission expansion. Model/retail agents cannot approve actions. Human campaign approval is separate from development foundation approval.
 
 ## PR and review
 
@@ -92,4 +92,4 @@ Include task ID, purpose/scope, changes, acceptance criteria, tests/results, lim
 
 ## Current scope
 
-P01 only. Stop and present foundation evidence for owner approval. Use fictional NORDVA branding, synthetic records only; this is not an authorised project for any real retailer.
+Foundation approved on 2026-11-29. Continue the highest-priority eligible roadmap task within the three-task execution limit. Publish scoped feature pull requests to SteveWatson75/nordva; merges remain owner-controlled. Use fictional NORDVA branding and synthetic records only; this is not an authorised project for any real retailer.

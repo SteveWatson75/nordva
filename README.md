@@ -2,7 +2,7 @@
 
 Production-oriented synthetic proof of concept for a fictional Scandinavian retailer. Independent work; no affiliation or authorisation from H&M or another real retailer.
 
-P01 foundation only. Feature work must wait for explicit owner approval. See [verification](docs/verification.md) for what actually passed and [full brief](docs/project-brief.md) for requirements.
+P01 foundation approved on 2026-11-29. Development continues from the persisted roadmap in bounded runs. See [verification](docs/verification.md) for what actually passed and [full brief](docs/project-brief.md) for requirements.
 
 ## Local setup
 
@@ -29,4 +29,4 @@ npm run resume
 
 Start a new coding-agent session in this repository and instruct it: “Read AGENTS.md and follow the deterministic execution loop from project state.” No chat history is required. `npm run resume -- --claim` atomically takes an exclusive local lock and persists the selected task; it never executes roadmap command strings. Keep it alive while working; release with Ctrl-C. A stale lock/active claim requires Git evidence and owner-authorised recovery. The agent follows acceptance criteria, runs explicit checks, records evidence and commits. Maximum three tasks and two repairs per run. Do not self-approve governance or the foundation gate.
 
-No GitHub remote exists yet. CI files are prepared; no remote CI/branch protection/PR status is claimed. See [security](docs/security.md), [deployment](docs/deployment.md), [architecture](docs/architecture.md), [roadmap](state/roadmap.json), and [owner decisions](state/decisions-required.md).
+GitHub destination: [SteveWatson75/nordva](https://github.com/SteveWatson75/nordva). Feature changes use scoped pull requests. See state/progress.md for current CI evidence; repository protections remain owner-controlled and are not implied by these files. See [security](docs/security.md), [deployment](docs/deployment.md), [architecture](docs/architecture.md), [roadmap](state/roadmap.json), and [owner decisions](state/decisions-required.md).

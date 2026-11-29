@@ -19,6 +19,7 @@ describe('state integrity and deterministic selection', () => {
     const { project, roadmap } = load();
     project.status = 'active';
     project.pendingOwnerDecisions = [];
+    project.foundationApproved = false;
     for (const t of roadmap.tasks) {
       t.status = t.phase === 'P01' ? 'completed' : 'pending';
       t.blocker = null;
