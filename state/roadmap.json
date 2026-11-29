@@ -328,13 +328,18 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "pending",
+      "status": "awaiting_review",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
-      "pullRequest": null,
-      "completionEvidence": [],
-      "implementationCommit": null,
+      "pullRequest": "https://github.com/SteveWatson75/nordva/pull/3",
+      "completionEvidence": [
+        "npm run verify:full: passed locally; 49 unit tests (8 new scenario-contract tests), 1 PostgreSQL 14.4 integration test, 1 Chromium end-to-end test; build, lint, types, state validation, secret scan and audit passed",
+        "All eight brief difficult scenarios carry machine-readable expectations: high_stock_high_velocity, seasonal_overstock, zero_sales, size_gap, negative_margin, campaign_conflict, stale_inventory, invalid_records",
+        "Structural exhibit tests prove each scenario property (5 weeks of stock at 80/week, declining 600-unit seasonal stock, observed zero weeks, XS-XL with S/M/L stock, discounted net 9000 below cost 9500, promotion active at asOf, 45-day-old observation); invalid reasons probed against the validator (too_small, invalid_value, unknown_product)",
+        "Implementation committed on feature branch and PR #3 created for owner review; no merge performed."
+      ],
+      "implementationCommit": "25c7e4f07af42b6bed1db3225fa46884167fa337",
       "mergedCommit": null
     },
     {
