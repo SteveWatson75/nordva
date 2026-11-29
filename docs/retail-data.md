@@ -2,7 +2,18 @@
 
 `src/domain/retail/schema.ts` defines strict runtime schemas for product styles, size/colour SKUs, market inventory, weekly sales, prices/costs, existing promotions, aggregate audiences and simulated historical campaign results. Domain validation has no Mastra, model, network or database dependency.
 
-`data/synthetic/schema-fixture.json` is a deliberately small, static schema fixture: three styles, four SKUs and three markets. It is not the >=100-style dataset. The seeded generator and seed/reset commands are P02-02; the full difficult-scenario expectation suite is P02-03. Neither task is represented as complete by this change.
+`data/synthetic/schema-fixture.json` is a deliberately small, static schema fixture: three styles, four SKUs and three markets. It serves fast contract tests and is not the >=100-style dataset. The reproducible seeded generator is P02-02 and is documented below; the full difficult-scenario expectation suite is P02-03 and is not represented as complete by this change.
+
+## Seeded generator and seed/reset commands (P02-02)
+
+`src/domain/synthetic/generator.ts` generates complete datasets purely and deterministically from a seeded PRNG with no clock, network or database access: the same options always produce the same records in the same order. Defaults are seed 42, `asOf` 2026-11-29T12:00:00Z, 108 styles and 12 completed sales weeks; `seed`, `asOf`, `styleCount` and `salesWeeks` are the only options. Defaults yield 2-3 colours and 3-5 sizes per style across all three markets, price/cost and inventory rows for each stocked SKU/market pair, and weekly sales for every pair. Every generated dataset passes `validateRetailDataset` before anything is written.
+
+Commands (package.json is a protected governance file, so npm script aliases await owner authorisation per state/decisions-required.md D04):
+
+- `npx tsx scripts/synthetic-data.ts seed [--seed N] [--out DIR]` writes `data/synthetic/generated/dataset.json` plus a `manifest.json` with record counts and the dataset SHA-256.
+- `npx tsx scripts/synthetic-data.ts reset [--out DIR]` deletes exactly those two generated files and is idempotent; nothing else is ever removed.
+
+Generated artifacts are gitignored and reproducible from the seed alone. The manifest deliberately contains no wall-clock fields so repeated seeds are byte-identical. The generator emits healthy-margin prices and observed zero-sale weeks by default; deliberately difficult scenarios (negative margin, size gaps, stale records and similar) are P02-03 fixtures with expected outcomes, not generator defaults.
 
 ## Assumptions
 
@@ -25,3 +36,5 @@ Call `validateRetailDataset(unknown)` before consuming data. Failures return pat
 Verification: `npm run verify` includes the unit contract suite. Normal tests and CI require no model calls, personal data or external campaign writes.
 
 Local result on 2026-11-29: `npm run verify:full` passed with 36 unit tests, one PostgreSQL integration test and one essential browser test; dependency audit reported zero vulnerabilities. The local database version was PostgreSQL 14.4. GitHub CI and task review status are recorded in state/progress.md, separately from local evidence.
+
+Local result on 2026-11-29 (P02-02): `npm run verify:full` passed with 41 unit tests (including 5 seeded-generator tests), one PostgreSQL 14.4 integration test and one Chromium test; dependency audit reported zero vulnerabilities. Repeated `seed` runs produced byte-identical dataset files with matching manifest SHA-256.
