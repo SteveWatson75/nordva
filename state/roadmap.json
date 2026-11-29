@@ -336,7 +336,8 @@
       "completionEvidence": [
         "npm run verify:full: passed locally; 49 unit tests (8 new scenario-contract tests), 1 PostgreSQL 14.4 integration test, 1 Chromium end-to-end test; build, lint, types, state validation, secret scan and audit passed",
         "All eight brief difficult scenarios carry machine-readable expectations: high_stock_high_velocity, seasonal_overstock, zero_sales, size_gap, negative_margin, campaign_conflict, stale_inventory, invalid_records",
-        "Structural exhibit tests prove each scenario property (5 weeks of stock at 80/week, declining 600-unit seasonal stock, observed zero weeks, XS-XL with S/M/L stock, discounted net 9000 below cost 9500, promotion active at asOf, 45-day-old observation); invalid reasons probed against the validator (too_small, invalid_value, unknown_product)",
+        "Structural exhibit tests prove each scenario property (5 weeks of stock at 80/week, declining 600-unit seasonal stock, zero velocity across the full zero-sales history, XS-XL with S/M/L stock, discounted net 9000 below cost 9500, promotion active at asOf, 45-day-old observation); invalid reasons probed against the validator (too_small, invalid_value, unknown_product)",
+        "Owner review finding [P2] on PR #3 (zero-sales fixture could pass without exercising zero velocity) addressed in fe7a7cea142ee17f979d051a8fcb637b32506b47: the zero-sales case now records explicit observed zeroes across the entire history so every consumer window, full or recency-based, exercises zero-velocity handling; verify:full re-run passed (49 unit tests, 1 integration, 1 Chromium, 0 vulnerabilities)",
         "Implementation committed on feature branch and PR #3 created for owner review; no merge performed."
       ],
       "implementationCommit": "25c7e4f07af42b6bed1db3225fa46884167fa337",
