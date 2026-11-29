@@ -1,0 +1,57 @@
+[
+  {
+    "id": "missing-product-name",
+    "recordType": "product",
+    "description": "Missing required product information.",
+    "record": {
+      "id": "STYLE001",
+      "category": "knitwear",
+      "season": "autumn_winter",
+      "material": "cotton",
+      "releasedOn": "2026-03-01",
+      "eligibleMarkets": ["SE"]
+    },
+    "expectedIssuePaths": ["name"]
+  },
+  {
+    "id": "negative-inventory",
+    "recordType": "inventory",
+    "description": "Impossible negative stock is quarantined.",
+    "record": {
+      "skuId": "SKU001",
+      "marketId": "SE",
+      "onHand": -1,
+      "reserved": 10,
+      "receivedAt": "2026-08-01T00:00:00Z",
+      "observedAt": "2026-11-28T12:00:00Z"
+    },
+    "expectedIssuePaths": ["onHand"]
+  },
+  {
+    "id": "over-reserved-inventory",
+    "recordType": "inventory",
+    "description": "Reservations exceed available physical units.",
+    "record": {
+      "skuId": "SKU001",
+      "marketId": "SE",
+      "onHand": 100,
+      "reserved": 101,
+      "receivedAt": "2026-08-01T00:00:00Z",
+      "observedAt": "2026-11-28T12:00:00Z"
+    },
+    "expectedIssuePaths": ["reserved"]
+  },
+  {
+    "id": "fractional-money",
+    "recordType": "price",
+    "description": "Minor currency units must be integers.",
+    "record": {
+      "skuId": "SKU001",
+      "marketId": "SE",
+      "currency": "SEK",
+      "unitNetPriceMinor": 69900,
+      "unitCostMinor": 1.5
+    },
+    "expectedIssuePaths": ["unitCostMinor"]
+  }
+]

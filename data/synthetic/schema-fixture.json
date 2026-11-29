@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "dataType": "synthetic",
+  "retailer": "NORDVA",
+  "asOf": "2026-11-29T12:00:00Z",
+  "markets": [
+    {
+      "id": "SE",
+      "currency": "SEK"
+    },
+    {
+      "id": "DE",
+      "currency": "EUR"
+    },
+    {
+      "id": "GB",
+      "currency": "GBP"
+    }
+  ],
+  "products": [
+    {
+      "id": "STYLE001",
+      "name": "Cotton Crew Knit",
+      "category": "knitwear",
+      "season": "autumn_winter",
+      "material": "cotton",
+      "releasedOn": "2026-03-01",
+      "eligibleMarkets": ["SE"]
+    },
+    {
+      "id": "STYLE002",
+      "name": "Light Shell Jacket",
+      "category": "outerwear",
+      "season": "spring_summer",
+      "material": "recycled_polyester",
+      "releasedOn": "2026-03-01",
+      "eligibleMarkets": ["DE"]
+    },
+    {
+      "id": "STYLE003",
+      "name": "Everyday Jersey Tee",
+      "category": "basics",
+      "season": "all_season",
+      "material": "cotton",
+      "releasedOn": "2026-03-01",
+      "eligibleMarkets": ["GB"]
+    }
+  ],
+  "skus": [
+    {
+      "id": "SKU001",
+      "productId": "STYLE001",
+      "size": "M",
+      "colour": "Navy"
+    },
+    {
+      "id": "SKU002",
+      "productId": "STYLE001",
+      "size": "XL",
+      "colour": "Navy"
+    },
+    {
+      "id": "SKU003",
+      "productId": "STYLE002",
+      "size": "M",
+      "colour": "Sage"
+    },
+    {
+      "id": "SKU004",
+      "productId": "STYLE003",
+      "size": "M",
+      "colour": "White"
+    }
+  ],
+  "inventory": [
+    {
+      "skuId": "SKU001",
+      "marketId": "SE",
+      "onHand": 100,
+      "reserved": 10,
+      "receivedAt": "2026-08-01T00:00:00Z",
+      "observedAt": "2026-11-28T12:00:00Z"
+    },
+    {
+      "skuId": "SKU002",
+      "marketId": "SE",
+      "onHand": 0,
+      "reserved": 0,
+      "receivedAt": "2026-08-01T00:00:00Z",
+      "observedAt": "2026-11-28T12:00:00Z"
+    },
+    {
+      "skuId": "SKU003",
+      "marketId": "DE",
+      "onHand": 1200,
+      "reserved": 20,
+      "receivedAt": "2026-08-01T00:00:00Z",
+      "observedAt": "2026-11-28T12:00:00Z"
+    },
+    {
+      "skuId": "SKU004",
+      "marketId": "GB",
+      "onHand": 400,
+      "reserved": 0,
+      "receivedAt": "2026-08-01T00:00:00Z",
+      "observedAt": "2026-11-28T12:00:00Z"
+    }
+  ],
+  "prices": [
+    {
+      "skuId": "SKU001",
+      "marketId": "SE",
+      "currency": "SEK",
+      "unitNetPriceMinor": 69900,
+      "unitCostMinor": 30000
+    },
+    {
+      "skuId": "SKU002",
+      "marketId": "SE",
+      "currency": "SEK",
+      "unitNetPriceMinor": 69900,
+      "unitCostMinor": 30000
+    },
+    {
+      "skuId": "SKU003",
+      "marketId": "DE",
+      "currency": "EUR",
+      "unitNetPriceMinor": 7999,
+      "unitCostMinor": 6000
+    },
+    {
+      "skuId": "SKU004",
+      "marketId": "GB",
+      "currency": "GBP",
+      "unitNetPriceMinor": 1999,
+      "unitCostMinor": 800
+    }
+  ],
+  "weeklySales": [
+    {
+      "skuId": "SKU001",
+      "marketId": "SE",
+      "currency": "SEK",
+      "weekStart": "2026-11-16",
+      "unitsSold": 10,
+      "unitsReturned": 0,
+      "netRevenueMinor": 699000
+    },
+    {
+      "skuId": "SKU002",
+      "marketId": "SE",
+      "currency": "SEK",
+      "weekStart": "2026-11-16",
+      "unitsSold": 0,
+      "unitsReturned": 0,
+      "netRevenueMinor": 0
+    },
+    {
+      "skuId": "SKU003",
+      "marketId": "DE",
+      "currency": "EUR",
+      "weekStart": "2026-11-16",
+      "unitsSold": 2,
+      "unitsReturned": 0,
+      "netRevenueMinor": 15998
+    },
+    {
+      "skuId": "SKU004",
+      "marketId": "GB",
+      "currency": "GBP",
+      "weekStart": "2026-11-16",
+      "unitsSold": 250,
+      "unitsReturned": 0,
+      "netRevenueMinor": 499750
+    }
+  ],
+  "promotions": [
+    {
+      "id": "PROMO001",
+      "marketId": "DE",
+      "skuIds": ["SKU003"],
+      "channel": "web_merchandising",
+      "discountBps": 1000,
+      "startsAt": "2026-11-20T00:00:00Z",
+      "endsAt": "2026-12-05T00:00:00Z"
+    }
+  ],
+  "audienceSegments": [
+    {
+      "id": "SEGMENT_SE",
+      "marketId": "SE",
+      "name": "Seasonal essentials",
+      "description": "Fictional aggregate audience; no individual customer records.",
+      "estimatedAudienceSize": 25000
+    },
+    {
+      "id": "SEGMENT_DE",
+      "marketId": "DE",
+      "name": "Seasonal essentials",
+      "description": "Fictional aggregate audience; no individual customer records.",
+      "estimatedAudienceSize": 25000
+    },
+    {
+      "id": "SEGMENT_GB",
+      "marketId": "GB",
+      "name": "Seasonal essentials",
+      "description": "Fictional aggregate audience; no individual customer records.",
+      "estimatedAudienceSize": 25000
+    }
+  ],
+  "historicalCampaigns": [
+    {
+      "id": "CAMPAIGN001",
+      "marketId": "DE",
+      "currency": "EUR",
+      "skuIds": ["SKU003"],
+      "audienceSegmentId": "SEGMENT_DE",
+      "channels": ["email", "web_merchandising"],
+      "startsAt": "2026-10-01T00:00:00Z",
+      "endsAt": "2026-10-15T00:00:00Z",
+      "impressions": 10000,
+      "clicks": 800,
+      "conversions": 100,
+      "unitsSold": 120,
+      "unitsReturned": 5,
+      "netRevenueMinor": 919885,
+      "grossProfitMinor": 229885,
+      "expenditureMinor": 5000,
+      "resultType": "simulated"
+    }
+  ]
+}
