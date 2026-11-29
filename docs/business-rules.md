@@ -1,0 +1,5 @@
+# Commercial rules planned for P03/P04
+
+All records synthetic. Currency is per market and explicit; represent money as integer minor units, revenue/cost net of tax, no implicit FX. Category/market inventory policies, a defined weekly sales window, available stock after reservations, zero-sales/no-data states and freshness limits are configurable and tested. High absolute stock does not imply overstock.
+
+Every proposed option must satisfy margin, discount, SKU/market/category eligibility, size coverage, promotion conflict, season, budget, freshness and channel constraints, with machine-readable rejections. Non-discount options remain subject to eligibility. Exact thresholds are P03/P04 task decisions and must be explicit fixtures/configuration, not model choices. The strategist receives permitted options and cannot override rules. Approval binds immutable version/content/expiry and is invalidated by material edits. Rules and inventory are revalidated immediately before simulated execution. These features are not yet implemented at P01.

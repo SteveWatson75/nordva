@@ -1,0 +1,937 @@
+{
+  "schemaVersion": 1,
+  "phases": [
+    {
+      "id": "P01",
+      "title": "Foundation",
+      "acceptanceCriteria": [
+        "Clean installation works.",
+        "All CI checks pass.",
+        "Project state validates.",
+        "No paid services are required.",
+        "A fresh agent session can determine the next task."
+      ]
+    },
+    {
+      "id": "P02",
+      "title": "Synthetic retail data",
+      "acceptanceCriteria": [
+        "Dataset generation is reproducible.",
+        "All records validate against schemas.",
+        "Known scenarios have expected outcomes."
+      ]
+    },
+    {
+      "id": "P03",
+      "title": "Inventory intelligence",
+      "acceptanceCriteria": [
+        "Known overstock scenarios are correctly classified.",
+        "High-stock, high-demand products are not incorrectly classified.",
+        "Zero-sales products are handled safely.",
+        "Calculations are covered by unit tests."
+      ]
+    },
+    {
+      "id": "P04",
+      "title": "Commercial decision engine",
+      "acceptanceCriteria": [
+        "Invalid discounts are rejected.",
+        "Ineligible products cannot enter campaigns.",
+        "Every rejection has a machine-readable reason.",
+        "Commercial calculations use consistent currency and tax assumptions."
+      ]
+    },
+    {
+      "id": "P05",
+      "title": "Mastra campaign agent",
+      "acceptanceCriteria": [
+        "Valid campaign proposals are generated.",
+        "Invalid outputs are rejected.",
+        "Unsupported product claims are detected by the available validation and evaluation mechanisms.",
+        "Agent execution is bounded.",
+        "The system works with deterministic model mocks."
+      ]
+    },
+    {
+      "id": "P06",
+      "title": "Mastra workflow orchestration",
+      "acceptanceCriteria": [
+        "Workflow can resume after interruption.",
+        "Invalid campaigns cannot progress.",
+        "Rejected campaigns cannot execute.",
+        "Duplicate execution is prevented.",
+        "Campaign publication requires valid approval."
+      ]
+    },
+    {
+      "id": "P07",
+      "title": "React dashboard",
+      "acceptanceCriteria": [
+        "A user can complete the entire workflow from inventory analysis to simulated campaign execution.",
+        "The interface communicates why a product was selected.",
+        "Invalid campaigns display actionable explanations.",
+        "Essential user journeys have end-to-end tests."
+      ]
+    },
+    {
+      "id": "P08",
+      "title": "Campaign execution simulator",
+      "acceptanceCriteria": [
+        "Simulated execution is auditable.",
+        "Retries are safe and bounded.",
+        "Partial failures are represented accurately.",
+        "Repeated requests do not create duplicate campaigns."
+      ]
+    },
+    {
+      "id": "P09",
+      "title": "Measurement and feedback",
+      "acceptanceCriteria": [
+        "Dashboard displays campaign performance.",
+        "Calculations are reproducible.",
+        "Incremental impact assumptions are documented.",
+        "Simulated data is clearly labelled."
+      ]
+    },
+    {
+      "id": "P10",
+      "title": "Evaluations and observability",
+      "acceptanceCriteria": [
+        "Baseline evaluations are reproducible.",
+        "Regression thresholds are documented.",
+        "Critical commercial and security tests must pass.",
+        "Real-model evaluations require explicit execution approval."
+      ]
+    },
+    {
+      "id": "P11",
+      "title": "Enterprise readiness",
+      "acceptanceCriteria": [
+        "Enterprise assumptions and unresolved dependencies are explicit.",
+        "A credible production roadmap exists.",
+        "Cost and operational considerations are documented."
+      ]
+    },
+    {
+      "id": "P12",
+      "title": "Demonstration and handover",
+      "acceptanceCriteria": [
+        "The demo runs reliably from a clean environment.",
+        "No paid service is necessary for the deterministic demo.",
+        "A separate optional live-model demo is available when approved.",
+        "All required CI checks pass."
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "P01-01",
+      "phase": "P01",
+      "title": "Repository and stack",
+      "description": "Strict TypeScript, pinned compatible dependencies, React/Vite, lint/format/test/build configuration. See docs/project-brief.md \u00a7P01 for binding requirements.",
+      "priority": 1,
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "Strict TypeScript, pinned compatible dependencies, React/Vite, lint/format/test/build configuration.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": [
+        "npm run format:check",
+        "npm run lint",
+        "npm run typecheck",
+        "npm run build"
+      ],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P01-02",
+      "phase": "P01",
+      "title": "Persistent state and resume",
+      "description": "Runtime schemas, graph checks, deterministic selector, exclusive local execution claim and full roadmap. See docs/project-brief.md \u00a7P01 for binding requirements.",
+      "priority": 2,
+      "dependencies": ["P01-01"],
+      "acceptanceCriteria": [
+        "Runtime schemas, graph checks, deterministic selector, exclusive local execution claim and full roadmap.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run state:validate", "npm test"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P01-03",
+      "phase": "P01",
+      "title": "CI and security controls",
+      "description": "Least-privilege CI, secret/dependency scans, protected paths, review skeleton and security documentation. See docs/project-brief.md \u00a7P01 for binding requirements.",
+      "priority": 3,
+      "dependencies": ["P01-02"],
+      "acceptanceCriteria": [
+        "Least-privilege CI, secret/dependency scans, protected paths, review skeleton and security documentation.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P01-04",
+      "phase": "P01",
+      "title": "PostgreSQL and Mastra smoke",
+      "description": "Drizzle migrations, PostgreSQL persistence, offline Mastra agent/workflow and integration tests. See docs/project-brief.md \u00a7P01 for binding requirements.",
+      "priority": 4,
+      "dependencies": ["P01-03"],
+      "acceptanceCriteria": [
+        "Drizzle migrations, PostgreSQL persistence, offline Mastra agent/workflow and integration tests.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": [
+        "npm run db:migrate",
+        "npm run test:integration",
+        "npm run smoke"
+      ],
+      "status": "pending",
+      "attemptCount": 1,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [
+        "Initial typecheck exposed API option mismatches; repair 1 uses installed declarations, not casts."
+      ],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P01-05",
+      "phase": "P01",
+      "title": "Foundation verification and approval",
+      "description": "Clean install, complete local checks, evidence, scoped commit and owner handover; do not enter P02. See docs/project-brief.md \u00a7P01 for binding requirements.",
+      "priority": 5,
+      "dependencies": ["P01-04"],
+      "acceptanceCriteria": [
+        "Clean install, complete local checks, evidence, scoped commit and owner handover; do not enter P02.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P02-01",
+      "phase": "P02",
+      "title": "Retail schemas and fixtures",
+      "description": "Define SKU/market/week records, prices/costs, categories, seasons, promotions, segments and historical campaigns; validation separates intentionally invalid fixtures. See docs/project-brief.md \u00a7P02 for binding requirements.",
+      "priority": 6,
+      "dependencies": ["P01-05"],
+      "acceptanceCriteria": [
+        "Define SKU/market/week records, prices/costs, categories, seasons, promotions, segments and historical campaigns; validation separates intentionally invalid fixtures.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P02-02",
+      "phase": "P02",
+      "title": "Reproducible synthetic generator",
+      "description": "Seeded generator: >=100 styles, multiple sizes/colours, >=3 markets, weekly sales and inventory; seed/reset commands. See docs/project-brief.md \u00a7P02 for binding requirements.",
+      "priority": 7,
+      "dependencies": ["P02-01"],
+      "acceptanceCriteria": [
+        "Seeded generator: >=100 styles, multiple sizes/colours, >=3 markets, weekly sales and inventory; seed/reset commands.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P02-03",
+      "phase": "P02",
+      "title": "Difficult scenario contract",
+      "description": "Known expectations: high demand, seasonal overstock, zero sales, size gaps, negative margin, campaign conflicts, stale and invalid records. See docs/project-brief.md \u00a7P02 for binding requirements.",
+      "priority": 8,
+      "dependencies": ["P02-02"],
+      "acceptanceCriteria": [
+        "Known expectations: high demand, seasonal overstock, zero sales, size gaps, negative margin, campaign conflicts, stale and invalid records.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P03-01",
+      "phase": "P03",
+      "title": "Inventory policy and metrics",
+      "description": "Configurable category/market target weeks; available stock, velocity, weeks, target/excess, age, sell-through, severity and value; explicit zero/missing handling. See docs/project-brief.md \u00a7P03 for binding requirements.",
+      "priority": 9,
+      "dependencies": ["P02-03"],
+      "acceptanceCriteria": [
+        "Configurable category/market target weeks; available stock, velocity, weeks, target/excess, age, sell-through, severity and value; explicit zero/missing handling.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P03-02",
+      "phase": "P03",
+      "title": "Rank candidates and explanations",
+      "description": "Deterministic priority with machine-readable evidence; exclude high-stock/high-demand false positives. See docs/project-brief.md \u00a7P03 for binding requirements.",
+      "priority": 10,
+      "dependencies": ["P03-01"],
+      "acceptanceCriteria": [
+        "Deterministic priority with machine-readable evidence; exclude high-stock/high-demand false positives.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P03-03",
+      "phase": "P03",
+      "title": "Inventory regression fixtures",
+      "description": "Unit tests against P02 known scenarios, missing/zero inputs and category/market policy boundaries. See docs/project-brief.md \u00a7P03 for binding requirements.",
+      "priority": 11,
+      "dependencies": ["P03-02"],
+      "acceptanceCriteria": [
+        "Unit tests against P02 known scenarios, missing/zero inputs and category/market policy boundaries.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P04-01",
+      "phase": "P04",
+      "title": "Commercial constraints",
+      "description": "Integer minor currency units and explicit net-of-tax assumptions; margin/discount, eligibility, size, season, freshness, channels, budget and conflicts. See docs/project-brief.md \u00a7P04 for binding requirements.",
+      "priority": 12,
+      "dependencies": ["P03-03"],
+      "acceptanceCriteria": [
+        "Integer minor currency units and explicit net-of-tax assumptions; margin/discount, eligibility, size, season, freshness, channels, budget and conflicts.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P04-02",
+      "phase": "P04",
+      "title": "Permitted strategy options",
+      "description": "Discount plus visibility, recommendations, complementary bundles, merchandising and transfer options; machine-readable rejection reasons. See docs/project-brief.md \u00a7P04 for binding requirements.",
+      "priority": 13,
+      "dependencies": ["P04-01"],
+      "acceptanceCriteria": [
+        "Discount plus visibility, recommendations, complementary bundles, merchandising and transfer options; machine-readable rejection reasons.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P04-03",
+      "phase": "P04",
+      "title": "Commercial boundary suite",
+      "description": "Test every rule, currency/tax consistency, negative margin and model-override attempts; no invalid product can enter proposals. See docs/project-brief.md \u00a7P04 for binding requirements.",
+      "priority": 14,
+      "dependencies": ["P04-02"],
+      "acceptanceCriteria": [
+        "Test every rule, currency/tax consistency, negative margin and model-override attempts; no invalid product can enter proposals.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P05-01",
+      "phase": "P05",
+      "title": "Bounded read-only tools",
+      "description": "One strategist, six allowlisted read tools: products, inventory, segments, history, brand and permitted options; DI, limits, timeouts, no publication. See docs/project-brief.md \u00a7P05 for binding requirements.",
+      "priority": 15,
+      "dependencies": ["P04-03"],
+      "acceptanceCriteria": [
+        "One strategist, six allowlisted read tools: products, inventory, segments, history, brand and permitted options; DI, limits, timeouts, no publication.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P05-02",
+      "phase": "P05",
+      "title": "Structured campaign strategist",
+      "description": "Zod fields: name, SKU/product, market, audience, channel, strategy/discount, duration, email/push copy, creative brief, evidence, assumptions, risks, success metrics. Offline mocks first; owner-approved local/free adapter only. See docs/project-brief.md \u00a7P05 for binding requirements.",
+      "priority": 16,
+      "dependencies": ["P05-01"],
+      "acceptanceCriteria": [
+        "Zod fields: name, SKU/product, market, audience, channel, strategy/discount, duration, email/push copy, creative brief, evidence, assumptions, risks, success metrics. Offline mocks first; owner-approved local/free adapter only.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P05-03",
+      "phase": "P05",
+      "title": "Grounding and output verification",
+      "description": "Reject unsupported attributes/history/customers and invalid output through deterministic commercial validation and evals; injection and tool misuse tests. See docs/project-brief.md \u00a7P05 for binding requirements.",
+      "priority": 17,
+      "dependencies": ["P05-02"],
+      "acceptanceCriteria": [
+        "Reject unsupported attributes/history/customers and invalid output through deterministic commercial validation and evals; injection and tool misuse tests.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P06-01",
+      "phase": "P06",
+      "title": "Draft workflow and persistence",
+      "description": "Mastra workflow validates freshness, identifies/groups opportunities, obtains permitted options, calls strategist, validates and persists draft. See docs/project-brief.md \u00a7P06 for binding requirements.",
+      "priority": 18,
+      "dependencies": ["P05-03"],
+      "acceptanceCriteria": [
+        "Mastra workflow validates freshness, identifies/groups opportunities, obtains permitted options, calls strategist, validates and persists draft.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P06-02",
+      "phase": "P06",
+      "title": "Approval lifecycle and resume",
+      "description": "Mastra persistence/suspend/resume; human approve/reject/edit/expire/reapprove; material changes invalidate approval bound to version/content. See docs/project-brief.md \u00a7P06 for binding requirements.",
+      "priority": 19,
+      "dependencies": ["P06-01"],
+      "acceptanceCriteria": [
+        "Mastra persistence/suspend/resume; human approve/reject/edit/expire/reapprove; material changes invalidate approval bound to version/content.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P06-03",
+      "phase": "P06",
+      "title": "Revalidation and execution boundary",
+      "description": "Recheck rules and stock immediately before simulated execution; stale/invalid tokens rejected, durable idempotency and audit events; interruption/concurrency tests. See docs/project-brief.md \u00a7P06 for binding requirements.",
+      "priority": 20,
+      "dependencies": ["P06-02"],
+      "acceptanceCriteria": [
+        "Recheck rules and stock immediately before simulated execution; stale/invalid tokens rejected, durable idempotency and audit events; interruption/concurrency tests.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P07-01",
+      "phase": "P07",
+      "title": "Inventory operations views",
+      "description": "NORDVA overview, market/category overstock, ranked opportunities, SKU details, velocity/weeks charts and explanations. See docs/project-brief.md \u00a7P07 for binding requirements.",
+      "priority": 21,
+      "dependencies": ["P06-03"],
+      "acceptanceCriteria": [
+        "NORDVA overview, market/category overstock, ranked opportunities, SKU details, velocity/weeks charts and explanations.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P07-02",
+      "phase": "P07",
+      "title": "Campaign review journey",
+      "description": "Generation controls, copy preview, commercial impact, actionable errors, approve/reject and simulated history. See docs/project-brief.md \u00a7P07 for binding requirements.",
+      "priority": 22,
+      "dependencies": ["P07-01"],
+      "acceptanceCriteria": [
+        "Generation controls, copy preview, commercial impact, actionable errors, approve/reject and simulated history.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P07-03",
+      "phase": "P07",
+      "title": "Dashboard verification",
+      "description": "Execution/evaluation summaries, responsive/accessibility essentials and Playwright inventory-to-execution journey. See docs/project-brief.md \u00a7P07 for binding requirements.",
+      "priority": 23,
+      "dependencies": ["P07-02"],
+      "acceptanceCriteria": [
+        "Execution/evaluation summaries, responsive/accessibility essentials and Playwright inventory-to-execution journey.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P08-01",
+      "phase": "P08",
+      "title": "Marketing simulator contracts",
+      "description": "Email, mobile push, website merchandising, paid social mocks behind DI interfaces; no real platform connections. See docs/project-brief.md \u00a7P08 for binding requirements.",
+      "priority": 24,
+      "dependencies": ["P07-03"],
+      "acceptanceCriteria": [
+        "Email, mobile push, website merchandising, paid social mocks behind DI interfaces; no real platform connections.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P08-02",
+      "phase": "P08",
+      "title": "Bounded failure handling",
+      "description": "Temporary/permanent failures, partial channel results, safe retries and durable per-channel idempotency. See docs/project-brief.md \u00a7P08 for binding requirements.",
+      "priority": 25,
+      "dependencies": ["P08-01"],
+      "acceptanceCriteria": [
+        "Temporary/permanent failures, partial channel results, safe retries and durable per-channel idempotency.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P08-03",
+      "phase": "P08",
+      "title": "Execution safety regressions",
+      "description": "Audit success/failure/duplicates; expired approvals, changed stock and partial retry cannot publish twice. See docs/project-brief.md \u00a7P08 for binding requirements.",
+      "priority": 26,
+      "dependencies": ["P08-02"],
+      "acceptanceCriteria": [
+        "Audit success/failure/duplicates; expired approvals, changed stock and partial retry cannot publish twice.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P09-01",
+      "phase": "P09",
+      "title": "Reproducible result simulator",
+      "description": "Labelled simulated treatment/control; seeded units/revenue/profit/spend/conversions/returns with consistent units. See docs/project-brief.md \u00a7P09 for binding requirements.",
+      "priority": 27,
+      "dependencies": ["P08-03"],
+      "acceptanceCriteria": [
+        "Labelled simulated treatment/control; seeded units/revenue/profit/spend/conversions/returns with consistent units.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P09-02",
+      "phase": "P09",
+      "title": "Incrementality and feedback",
+      "description": "Inventory reduction, sell-through, estimated incremental sales; distinguish observed simulated results from assumed counterfactuals, feed history into proposals. See docs/project-brief.md \u00a7P09 for binding requirements.",
+      "priority": 28,
+      "dependencies": ["P09-01"],
+      "acceptanceCriteria": [
+        "Inventory reduction, sell-through, estimated incremental sales; distinguish observed simulated results from assumed counterfactuals, feed history into proposals.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P09-03",
+      "phase": "P09",
+      "title": "Measurement views and tests",
+      "description": "Display simulated performance; document assumptions, reproducibility tests; never claim actual effectiveness. See docs/project-brief.md \u00a7P09 for binding requirements.",
+      "priority": 29,
+      "dependencies": ["P09-02"],
+      "acceptanceCriteria": [
+        "Display simulated performance; document assumptions, reproducibility tests; never claim actual effectiveness.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P10-01",
+      "phase": "P10",
+      "title": "Versioned evaluation suite",
+      "description": "Inventory accuracy, constraints, structured validity, brand, grounding, relevance, injection, misuse, bypass and failure recovery fixtures. See docs/project-brief.md \u00a7P10 for binding requirements.",
+      "priority": 30,
+      "dependencies": ["P09-03"],
+      "acceptanceCriteria": [
+        "Inventory accuracy, constraints, structured validity, brand, grounding, relevance, injection, misuse, bypass and failure recovery fixtures.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P10-02",
+      "phase": "P10",
+      "title": "Mastra telemetry and scorer baseline",
+      "description": "Use supported Mastra tracing/evals: model/prompt/dataset, tool calls, tokens/cost, latency/quantiles with sample size, validation/workflow failures; no custom tracing platform. See docs/project-brief.md \u00a7P10 for binding requirements.",
+      "priority": 31,
+      "dependencies": ["P10-01"],
+      "acceptanceCriteria": [
+        "Use supported Mastra tracing/evals: model/prompt/dataset, tool calls, tokens/cost, latency/quantiles with sample size, validation/workflow failures; no custom tracing platform.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P10-03",
+      "phase": "P10",
+      "title": "Regression gates and approval",
+      "description": "Critical security/commercial cases must pass; document thresholds and human/LLM judge limitations; real models manually approved and budget-limited, fail-closed reservation ledger required before paid adapter. See docs/project-brief.md \u00a7P10 for binding requirements.",
+      "priority": 32,
+      "dependencies": ["P10-02"],
+      "acceptanceCriteria": [
+        "Critical security/commercial cases must pass; document thresholds and human/LLM judge limitations; real models manually approved and budget-limited, fail-closed reservation ledger required before paid adapter.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P11-01",
+      "phase": "P11",
+      "title": "Enterprise integration and identity design",
+      "description": "ERP, PIM, inventory, CRM/segments, marketing, Entra/RBAC and market permissions; consent/GDPR, residency/audit assumptions. See docs/project-brief.md \u00a7P11 for binding requirements.",
+      "priority": 33,
+      "dependencies": ["P10-03"],
+      "acceptanceCriteria": [
+        "ERP, PIM, inventory, CRM/segments, marketing, Entra/RBAC and market permissions; consent/GDPR, residency/audit assumptions.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P11-02",
+      "phase": "P11",
+      "title": "Operations and architecture alternatives",
+      "description": "Scaling, queues, monitoring, DR, deployment/ownership, costs; compare Mastra custom, Microsoft Agent Framework, n8n without implementing alternatives; verify current primary docs. See docs/project-brief.md \u00a7P11 for binding requirements.",
+      "priority": 34,
+      "dependencies": ["P11-01"],
+      "acceptanceCriteria": [
+        "Scaling, queues, monitoring, DR, deployment/ownership, costs; compare Mastra custom, Microsoft Agent Framework, n8n without implementing alternatives; verify current primary docs.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P11-03",
+      "phase": "P11",
+      "title": "Production readiness roadmap",
+      "description": "Document unresolved credentials, identity, security review, integrations and operational dependencies with prioritised production milestones. See docs/project-brief.md \u00a7P11 for binding requirements.",
+      "priority": 35,
+      "dependencies": ["P11-02"],
+      "acceptanceCriteria": [
+        "Document unresolved credentials, identity, security review, integrations and operational dependencies with prioritised production milestones.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P12-01",
+      "phase": "P12",
+      "title": "Repeatable demonstration",
+      "description": "Seed/reset deterministic demo: inventory problem, explanations, proposal, invalid rejection, human approval, simulated execution and measurement. See docs/project-brief.md \u00a7P12 for binding requirements.",
+      "priority": 36,
+      "dependencies": ["P11-03"],
+      "acceptanceCriteria": [
+        "Seed/reset deterministic demo: inventory problem, explanations, proposal, invalid rejection, human approval, simulated execution and measurement.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P12-02",
+      "phase": "P12",
+      "title": "Handover materials",
+      "description": "Five-minute presentation, architecture diagram, technical walkthrough, business value, limitations, next steps; show Mastra and development state/CI. See docs/project-brief.md \u00a7P12 for binding requirements.",
+      "priority": 37,
+      "dependencies": ["P12-01"],
+      "acceptanceCriteria": [
+        "Five-minute presentation, architecture diagram, technical walkthrough, business value, limitations, next steps; show Mastra and development state/CI.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    },
+    {
+      "id": "P12-03",
+      "phase": "P12",
+      "title": "Clean-environment rehearsal",
+      "description": "Full CI and deterministic clean demo, zero paid services; optional owner-approved live-model demo remains separately gated. See docs/project-brief.md \u00a7P12 for binding requirements.",
+      "priority": 38,
+      "dependencies": ["P12-02"],
+      "acceptanceCriteria": [
+        "Full CI and deterministic clean demo, zero paid services; optional owner-approved live-model demo remains separately gated.",
+        "Relevant automated tests pass and scoped commit evidence is recorded."
+      ],
+      "verificationCommands": ["npm run verify"],
+      "status": "pending",
+      "attemptCount": 0,
+      "blocker": null,
+      "issue": null,
+      "pullRequest": null,
+      "completionEvidence": [],
+      "implementationCommit": null,
+      "mergedCommit": null
+    }
+  ]
+}

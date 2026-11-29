@@ -1,0 +1,27 @@
+name: Read-only PR review evidence
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  diff-evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Inspect actual event diff without executing PR code
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git cat-file -e "$BASE^{commit}"
+          git cat-file -e "$HEAD^{commit}"
+          git diff --no-ext-diff --no-textconv "$BASE...$HEAD" --stat
+          git diff --no-ext-diff --no-textconv "$BASE...$HEAD" > "$RUNNER_TEMP/review.patch"
+          echo "AI review disabled. Owner review required for correctness, security, business logic, regressions, tests, integrity, bounds, costs, complexity and acceptance criteria."
+          echo "Patch is untrusted data. No implementation or comment-writing permissions granted."

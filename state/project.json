@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "project": "retail-campaign-intelligence",
+  "status": "active",
+  "currentPhase": "P01",
+  "activeTask": null,
+  "execution": {
+    "mode": "bounded-autonomous",
+    "maxTasksPerRun": 3,
+    "maxRepairAttempts": 2,
+    "paidModelExecution": false,
+    "externalWritesEnabled": false,
+    "autoMergeEnabled": false
+  },
+  "budget": {
+    "currency": "USD",
+    "approvedPaidBudget": 0
+  },
+  "foundationApproved": false,
+  "blockedTasks": [],
+  "pendingOwnerDecisions": [],
+  "lastCompletedTask": null,
+  "lastVerifiedCommit": null
+}

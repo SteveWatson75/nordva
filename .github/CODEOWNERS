@@ -1,0 +1,13 @@
+# Replace @OWNER after the owner provides a valid GitHub identity/team.
+# Comments deliberately avoid falsely claiming review enforcement.
+# /AGENTS.md @OWNER
+# /.github/ @OWNER
+# /docs/security.md @OWNER
+# /scripts/guardrails/ @OWNER
+# /scripts/resume.ts @OWNER
+# /src/security/ @OWNER
+# /src/state/ @OWNER
+# /state/project.json @OWNER
+# /package.json @OWNER
+# /tests/unit/state.test.ts @OWNER
+# /tests/unit/security.test.ts @OWNER

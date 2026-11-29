@@ -1,0 +1,12 @@
+node_modules/
+dist/
+web/dist/
+.env
+.env.*
+!.env.example
+work/
+playwright-report/
+test-results/
+*.log
+.state-lock
+.mastra/

@@ -1,0 +1,22 @@
+# Architecture
+
+NORDVA is a fictional Scandinavian retailer. This independent synthetic proof of concept has no authorisation or affiliation with H&M or another real retailer.
+
+```mermaid
+flowchart LR
+  Browser[React / Vite dashboard] --> API[Future authenticated application API]
+  API --> Domain[Deterministic inventory and commercial services]
+  Domain --> Workflow[Mastra workflow / single strategist]
+  Workflow --> Approval[Human approval and revalidation]
+  Approval --> Simulator[Simulated marketing adapters only]
+  Workflow --> PG[(PostgreSQL)]
+  Domain --> PG
+```
+
+Only foundation pieces exist at P01: React readiness screen, a real Mastra workflow and one mock-backed readiness agent, Zod state schemas, Drizzle event persistence, PostgreSQL Mastra storage and supported observability exporter. The diagram describes target flow; domain logic, authenticated API, strategist and approval/execution are roadmap work. The readiness agent will be replaced by the single strategist, not retained as an extra agent. Framework features implement workflows/storage/traces, rather than custom equivalents.
+
+Business rules stay outside Mastra. External providers and adapters are injected at service boundaries. P01 database clients and application factory receive connection strings; P05 adds a bounded model interface. Persistence is PostgreSQL with application tables migrated by Drizzle and framework tables in a separate `mastra` schema. No monorepo manager, queue or cloud service.
+
+Development execution is a deterministic state selector and documented agent procedure, completely separate from the application agent. One local lock; atomic roadmap writes; no distributed coordination or general-purpose orchestration engine. Human oversight is a prerequisite for campaign execution and governance edits.
+
+See decisions/0001-foundation.md for trade-offs and installed-version evidence in verification.md.
