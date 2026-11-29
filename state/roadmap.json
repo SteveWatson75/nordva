@@ -272,13 +272,18 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "pending",
+      "status": "awaiting_review",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
-      "pullRequest": null,
-      "completionEvidence": [],
-      "implementationCommit": null,
+      "pullRequest": "https://github.com/SteveWatson75/nordva/pull/1",
+      "completionEvidence": [
+        "npm run verify:full: passed locally; 36 unit tests, 1 PostgreSQL 14 integration test, 1 Chromium end-to-end test; build, lint, types, state validation, secret scan and audit passed",
+        "Data contract fixtures cover every required record type, three markets, strict invalid-record quarantine, cross-reference/currency/chronology checks; see docs/retail-data.md",
+        "Foundation main d6d19bb6be6dc1be7284bf42229d4295309dbcf7 passed GitHub CI including PostgreSQL 17: https://github.com/SteveWatson75/nordva/actions/runs/46263329677",
+        "Implementation committed on feature branch and PR #1 created for owner review; no merge performed. P02-02 remains pending with P02-01 dependency unsatisfied until review/merge."
+      ],
+      "implementationCommit": "529f73fffd68a452ec18077bfb09edb2c24d39bb",
       "mergedCommit": null
     },
     {
