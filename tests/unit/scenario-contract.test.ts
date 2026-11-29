@@ -57,8 +57,11 @@ describe('difficult scenario contract', () => {
   it('exhibits zero sales, size gaps and stale observations exactly', () => {
     const zero = scenario('zero_sales').dataset!;
     const zeroSales = zero.weeklySales.map((r) => r.unitsSold);
-    expect(zeroSales.slice(0, 3)).toEqual([10, 10, 10]);
-    expect(zeroSales.slice(3)).toEqual(Array(9).fill(0));
+    expect(zeroSales).toEqual(Array(12).fill(0));
+    // Every consumer window, full history or recency-based, sees zero units
+    // sold, so zero-velocity handling is always exercised (PR #3 review).
+    expect(zeroSales.reduce((a, b) => a + b, 0) / zeroSales.length).toBe(0);
+    expect(zeroSales.slice(-4).reduce((a, b) => a + b, 0) / 4).toBe(0);
     const gap = scenario('size_gap').dataset!;
     expect(gap.skus.map((s) => s.size).sort()).toEqual([
       'L',

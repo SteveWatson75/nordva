@@ -182,7 +182,7 @@ export function buildScenarioContract(): ScenarioContract {
       id: 'zero_sales',
       title: 'Product with no recent sales',
       description:
-        'Explicit observed zeroes for the most recent weeks after earlier sales. Zero units mean an observed zero, not missing data, and must be handled safely without dividing by zero.',
+        'Explicit observed zeroes across the entire available history: every window, full or recency-based, has zero velocity. Zero units mean an observed zero, not missing data, and must be handled safely without dividing by zero.',
       dataset: dataset({
         products: [
           {
@@ -222,9 +222,7 @@ export function buildScenarioContract(): ScenarioContract {
             unitCostMinor: 4_000,
           },
         ],
-        weeklySales: salesRows('SKU_ZERO_01', 'DE', EUR, 8_000, (i) =>
-          i < 3 ? 10 : 0,
-        ),
+        weeklySales: salesRows('SKU_ZERO_01', 'DE', EUR, 8_000, () => 0),
         promotions: [],
       }),
       expectations: [
