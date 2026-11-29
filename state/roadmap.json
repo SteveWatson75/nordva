@@ -357,13 +357,18 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "pending",
+      "status": "awaiting_review",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
-      "pullRequest": null,
-      "completionEvidence": [],
-      "implementationCommit": null,
+      "pullRequest": "https://github.com/SteveWatson75/nordva/pull/4",
+      "completionEvidence": [
+        "npm run verify:full: passed locally; 58 unit tests (9 new inventory policy/metric tests), 1 PostgreSQL 14.4 integration test, 1 Chromium end-to-end test; build, lint, types, state validation, secret scan and audit passed",
+        "Configurable target-weeks policy with category:market > category > market > default precedence and reported source; defaults differ by category (knitwear 12, outerwear 16, basics 8) and market",
+        "Deterministic metrics: available stock, windowed velocity, weeks of stock, target/excess, age, sell-through, severity bands, cost-basis value; zero sales give velocity 0 with zero_velocity flag and null weeks-of-stock, missing rows never count as zero and give missing_sales_data flags with unknown severity when unobserved",
+        "Implementation committed on feature branch and PR #4 created for owner review; no merge performed."
+      ],
+      "implementationCommit": "29f350bb76569638a8409f2abaea7d25ddae98bf",
       "mergedCommit": null
     },
     {
