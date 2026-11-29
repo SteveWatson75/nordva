@@ -272,7 +272,7 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "awaiting_review",
+      "status": "completed",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
@@ -281,10 +281,12 @@
         "npm run verify:full: passed locally; 36 unit tests, 1 PostgreSQL 14 integration test, 1 Chromium end-to-end test; build, lint, types, state validation, secret scan and audit passed",
         "Data contract fixtures cover every required record type, three markets, strict invalid-record quarantine, cross-reference/currency/chronology checks; see docs/retail-data.md",
         "Foundation main d6d19bb6be6dc1be7284bf42229d4295309dbcf7 passed GitHub CI including PostgreSQL 17: https://github.com/SteveWatson75/nordva/actions/runs/46263329677",
-        "Implementation committed on feature branch and PR #1 created for owner review; no merge performed. P02-02 remains pending with P02-01 dependency unsatisfied until review/merge."
+        "Implementation committed on feature branch and PR #1 created for owner review; no merge performed. P02-02 remains pending with P02-01 dependency unsatisfied until review/merge.",
+        "2026-11-29: owner merged PR #1 (merge commit 10ff0b1a73611658a1ba8ab4e6702729a4c11825); no autonomous merge performed. PR checks passed: Foundation CI verify runs and read-only diff evidence.",
+        "Foundation CI passed on merged main: https://github.com/SteveWatson75/nordva/actions/runs/46269279272. Evidence reconciled against the actual merged commit before selecting P02-02."
       ],
       "implementationCommit": "529f73fffd68a452ec18077bfb09edb2c24d39bb",
-      "mergedCommit": null
+      "mergedCommit": "10ff0b1a73611658a1ba8ab4e6702729a4c11825"
     },
     {
       "id": "P02-02",
