@@ -32,4 +32,17 @@ One row per recorded inventory observation (SKU/market pair). Pairs without an i
 
 These semantics are asserted in `tests/unit/inventory-metrics.test.ts`, including a check against the P02-03 `zero_sales` scenario contract. P03-03 will run the full scenario regression suites; ranked candidates and explanations are P03-02.
 
+## Ranked campaign candidates (P03-02)
+
+`src/domain/inventory/ranking.ts` turns metric rows into ranked campaign candidates with machine-readable evidence and bounded explanations.
+
+- Qualification: a pair becomes a candidate only when it has stock and `overstockSeverity` is `low`, `medium` or `high` with positive excess. Everything else is excluded with a machine-readable reason: `not_overstocked` (high stock with high demand is never a candidate), `insufficient_data` (missing sales data), or `no_stock`.
+- Deterministic priority order: severity (high > medium > low), then excess value at cost, then weeks of stock (unbounded first), then `skuId`/`marketId`. Ranks are 1..n after this sort; identical inputs always produce identical output.
+- Evidence codes are a closed enum with numeric metrics and bounded detail: `excess_inventory`, `weeks_of_stock`, `zero_velocity`, `missing_sales_data`, `inventory_value_at_risk`. Zero-velocity candidates carry `zero_velocity` and never a fabricated `weeks_of_stock`.
+- The explanation string is rendered deterministically from the same values; strings are bounded data, never executable instructions.
+
+The P02-03 scenario expectations (`must_classify_overstock`, `must_not_classify_overstock`, `must_handle_zero_sales_safely`) are the acceptance targets for this output; P03-03 asserts them as regression tests.
+
+Local result on 2026-11-30 (P03-02): `npm run verify:full` passed with 64 unit tests (6 inventory ranking tests), one PostgreSQL 14.4 integration test and one Chromium test; dependency audit reported zero vulnerabilities.
+
 Local result on 2026-11-29: `npm run verify:full` passed with 58 unit tests (9 inventory policy/metric tests), one PostgreSQL 14.4 integration test and one Chromium test; dependency audit reported zero vulnerabilities.
