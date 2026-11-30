@@ -385,13 +385,18 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "pending",
+      "status": "awaiting_review",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
-      "pullRequest": null,
-      "completionEvidence": [],
-      "implementationCommit": null,
+      "pullRequest": "https://github.com/SteveWatson75/nordva/pull/5",
+      "completionEvidence": [
+        "npm run verify:full: passed locally; 64 unit tests (6 new inventory ranking tests), 1 PostgreSQL 14.4 integration test, 1 Chromium end-to-end test; build, lint, types, state validation, secret scan and audit passed",
+        "Deterministic priority: severity > excess value at cost > weeks of stock > skuId/marketId, ranks 1..n, byte-identical output for identical input; evidence is a closed code enum with numeric metrics and bounded explanations",
+        "High-stock/high-demand false positives excluded and asserted against the P02-03 high_stock_high_velocity scenario (not_overstocked); seasonal_overstock ranks first with full evidence; zero_sales carries zero_velocity evidence without fabricated weeks of stock",
+        "Implementation committed on feature branch and PR #5 created for owner review; no merge performed."
+      ],
+      "implementationCommit": "71c1e303696f7e0ef3a0a9e25baa27ad82267451",
       "mergedCommit": null
     },
     {
