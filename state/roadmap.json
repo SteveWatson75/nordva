@@ -413,7 +413,7 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "awaiting_review",
+      "status": "completed",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
@@ -422,10 +422,11 @@
         "npm run verify:full: passed locally; 77 unit tests (13 new inventory regression tests), 1 PostgreSQL 14.4 integration test, 1 Chromium end-to-end test; build, lint, types, state validation, secret scan and audit passed",
         "All eight P02-03 scenarios pinned at the inventory layer: exact metric goldens per scenario pair, expectation-driven checks for classify/not-classify/zero-sales/size-gap, quarantined invalid records kept out of analysis, and P04-owned expectations asserted as preserved grounding data",
         "Zero/missing input matrix (observed zeroes, zeroes with gaps, partial coverage, no rows, zero stock, reserved-equal-to-on-hand, zero stock plus zero sales, missing price) and category/market policy boundaries (full resolution matrix, distinct defaults, end-to-end override, exact severity band edges, schema limits) covered; partition/determinism/finite-number invariants hold over every scenario dataset",
-        "Implementation committed on feature branch and PR #6 created for owner review; no merge performed."
+        "Implementation committed on feature branch and PR #6 created for owner review; no merge performed.",
+        "PR #6 merged on 2026-12-03; main verify check passed. The merged tree matches the reviewed head."
       ],
       "implementationCommit": "e31519923ab358d7db9793cba5fb25b1cd334508",
-      "mergedCommit": null
+      "mergedCommit": "4d36495c13733a1bacac855b81cbf96d4a9c2337"
     },
     {
       "id": "P04-01",
@@ -439,13 +440,15 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "pending",
-      "attemptCount": 0,
+      "status": "awaiting_review",
+      "attemptCount": 2,
       "blocker": null,
       "issue": null,
-      "pullRequest": null,
-      "completionEvidence": [],
-      "implementationCommit": null,
+      "pullRequest": "https://github.com/SteveWatson75/nordva/pull/7",
+      "completionEvidence": [
+        "Local verification passed: 84 unit tests, formatting, lint, type checks, state validation, secret scan, guardrails, Vite build and deterministic Mastra smoke. IPC restrictions required direct Node loader invocation for TypeScript scripts."
+      ],
+      "implementationCommit": "3206b01377146f000c58f1744f435637c8e98693",
       "mergedCommit": null
     },
     {
