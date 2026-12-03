@@ -75,3 +75,5 @@ P03-03 claimed on task/p03-03-inventory-regression using the exclusive local loc
 2026-12-03 — Reconciled merged PR #22. PR #23 adds the deterministic demo check, seed/reset rehearsal, five-minute handover and architecture walkthrough. Local verification passed with 115 unit tests. Full CI will verify the clean PostgreSQL and Chromium journey. Live-model execution remains gated.
 
 2026-12-03 — PR #23 passed independent review and full GitHub CI, including clean PostgreSQL and Chromium, and merged at 33e395ac46a2f241cac6840cce6d2db762f40b43. The deterministic roadmap is complete. A live-model demo remains outside this verified baseline and requires separate owner approval.
+
+Demo rehearsal evidence: the standalone seasonal SKU fixture showed 446 excess units, verified a 10% draft, and rejected a 50% variation. The browser rehearsal used the default dashboard fixture.
