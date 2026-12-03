@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { campaignGroundingCases } from '../../evals/campaign-grounding.js';
+import { measureSimulatedCampaign } from '../../src/domain/campaign/measurement.js';
 import { campaignDraftSchema } from '../../src/domain/campaign/draft.js';
 import { commercialStrategies } from '../../src/domain/commercial/options.js';
 import { buildScenarioContract } from '../../src/domain/scenarios/cases.js';
@@ -170,4 +171,82 @@ it('rejects adding a channel when the trusted proposal repeats a channel', async
     permitted: false,
     reasons: ['commercial_option_not_permitted'],
   });
+});
+
+it('uses eligible simulated campaign history as auditable audience feedback', async () => {
+  const { snapshot, scope } = setup();
+  const original = snapshot.audienceSegments.at(-1);
+  if (!original) throw new Error('Missing fixture segment');
+  snapshot.audienceSegments.push({ ...original, id: 'SEG_REPEAT' });
+  scope.approvedSegmentIds = ['SEG_TEST', 'SEG_REPEAT'];
+  const historical = {
+    id: 'HIST_REPEAT',
+    marketId: 'SE',
+    currency: 'SEK',
+    skuIds: scope.campaign.skuIds,
+    audienceSegmentId: 'SEG_REPEAT',
+    channels: ['email'],
+    startsAt: '2026-10-01T00:00:00Z',
+    endsAt: '2026-10-02T00:00:00Z',
+    impressions: 100,
+    clicks: 20,
+    conversions: 5,
+    unitsSold: 5,
+    unitsReturned: 1,
+    netRevenueMinor: 600,
+    grossProfitMinor: 100,
+    expenditureMinor: 0,
+    resultType: 'simulated',
+  } satisfies (typeof snapshot.historicalCampaigns)[number];
+  snapshot.historicalCampaigns.push(historical);
+  const draft = await generateOfflineCampaignDraft(snapshot, scope);
+  expect(draft.audienceSegmentId).toBe('SEG_REPEAT');
+  expect(draft.assumptions).toContain(
+    'Audience informed by simulated historical campaign HIST_REPEAT.',
+  );
+  const denied = await generateOfflineCampaignDraft(snapshot, {
+    ...scope,
+    approvedSegmentIds: ['SEG_TEST'],
+  });
+  expect(denied.audienceSegmentId).toBe('SEG_TEST');
+  expect(denied.assumptions).toHaveLength(1);
+});
+
+it('reproduces equal-exposure cohorts and keeps accounting consistent', async () => {
+  const { snapshot, scope } = setup();
+  const draft = await generateOfflineCampaignDraft(snapshot, scope);
+  const result = measureSimulatedCampaign('fixed-seed', draft, snapshot, 1500);
+  expect(measureSimulatedCampaign('fixed-seed', draft, snapshot, 1500)).toEqual(
+    result,
+  );
+  expect(result.resultType).toBe('simulated');
+  expect(result.currency).toBe('SEK');
+  expect(result.treatment.startingUnits).toBe(295);
+  expect(result.control.visits).toBe(result.treatment.visits);
+  expect(result.treatment.expenditureMinor).toBe(1500);
+  expect(result.control.expenditureMinor).toBe(0);
+  expect(result.estimatedIncrementalUnits).toBe(
+    result.treatment.inventoryReduction - result.control.inventoryReduction,
+  );
+  for (const cohort of [result.treatment, result.control]) {
+    expect(cohort.inventoryReduction).toBe(
+      cohort.unitsSold - cohort.unitsReturned,
+    );
+    expect(cohort.unitsSold).toBeLessThanOrEqual(cohort.startingUnits);
+  }
+  const price = snapshot.prices.find(
+    (row) => row.skuId === draft.skuIds[0] && row.marketId === draft.marketId,
+  );
+  if (!price) throw new Error('Missing fixture price');
+  const treatmentPrice = Math.floor(price.unitNetPriceMinor * 0.9);
+  expect(result.treatment.netRevenueMinor).toBe(
+    result.treatment.inventoryReduction * treatmentPrice,
+  );
+  expect(result.treatment.grossProfitMinor).toBe(
+    result.treatment.inventoryReduction *
+      (treatmentPrice - price.unitCostMinor),
+  );
+  expect(result.control.netRevenueMinor).toBe(
+    result.control.inventoryReduction * price.unitNetPriceMinor,
+  );
 });
