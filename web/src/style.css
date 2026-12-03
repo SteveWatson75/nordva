@@ -388,3 +388,10 @@ button:disabled {
     overflow-wrap: anywhere;
   }
 }
+.campaign-performance {
+  margin: 8px 0 16px;
+}
+.campaign-performance summary {
+  cursor: pointer;
+  font-weight: 650;
+}

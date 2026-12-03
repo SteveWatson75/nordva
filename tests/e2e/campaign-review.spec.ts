@@ -58,6 +58,22 @@ test('completes inventory-to-simulation journey with visible verification eviden
   });
   await expect(history.getByRole('listitem')).toHaveCount(1);
   await expect(history.getByRole('listitem')).toContainText('email simulation');
+  await history
+    .getByText('Simulated campaign performance', { exact: true })
+    .click();
+  const measurements = history.getByRole('table', {
+    name: 'Simulated campaign results',
+  });
+  await expect(
+    measurements.getByRole('columnheader', { name: 'Treatment' }),
+  ).toBeVisible();
+  await expect(
+    measurements.getByRole('columnheader', { name: 'Control' }),
+  ).toBeVisible();
+  await expect(
+    history.getByText('Estimated incremental net units'),
+  ).toBeVisible();
+
   await expect(
     history.getByLabel('Session verification summary').locator('dd'),
   ).toHaveText(['1', '1']);

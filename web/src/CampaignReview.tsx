@@ -98,6 +98,14 @@ export function CampaignReview({
               <dd>{draft.emailSubject}</dd>
               <dt>Email body</dt>
               <dd>{draft.emailBody}</dd>
+              {draft.assumptions.length > 1 && (
+                <>
+                  <dt>Historical audience evidence</dt>
+                  {draft.assumptions.slice(1).map((assumption) => (
+                    <dd key={assumption}>{assumption}</dd>
+                  ))}
+                </>
+              )}
               <dt>Creative brief</dt>
               <dd>{draft.creativeBrief}</dd>
             </dl>
@@ -161,6 +169,67 @@ export function CampaignReview({
   );
 }
 
+function CampaignPerformance({
+  measurement,
+}: {
+  measurement: NonNullable<ExecutionReceipt['measurement']>;
+}) {
+  const money = new Intl.NumberFormat('en-GB', {
+    style: 'currency',
+    currency: measurement.currency,
+  });
+  const rows = [
+    ['Units sold', 'unitsSold'],
+    ['Stock reduction', 'inventoryReduction'],
+    ['Sell-through', 'sellThroughBps'],
+    ['Net revenue', 'netRevenueMinor'],
+    ['Gross profit', 'grossProfitMinor'],
+    ['Campaign expenditure', 'expenditureMinor'],
+    ['Conversion rate', 'conversionBps'],
+    ['Return rate', 'returnBps'],
+  ] as const;
+  const format = (key: (typeof rows)[number][1], value: number) =>
+    key.endsWith('Minor')
+      ? money.format(value / 100)
+      : key.endsWith('Bps')
+        ? `${value / 100}%`
+        : String(value);
+  return (
+    <details className="campaign-performance">
+      <summary>Simulated campaign performance</summary>
+      <p className="muted">Synthetic treatment and control outcomes.</p>
+      <div className="table-scroll">
+        <table aria-label="Simulated campaign results">
+          <thead>
+            <tr>
+              <th scope="col">Metric</th>
+              <th scope="col">Treatment</th>
+              <th scope="col">Control</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(([label, key]) => (
+              <tr key={key}>
+                <th scope="row">{label}</th>
+                <td>{format(key, measurement.treatment[key])}</td>
+                <td>{format(key, measurement.control[key])}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Estimated incremental net units{' '}
+        <strong>{measurement.estimatedIncrementalUnits}</strong>
+      </p>
+      <p className="muted">
+        Estimate assumes treatment would otherwise match the simulated control
+        at equal exposure.
+      </p>
+    </details>
+  );
+}
+
 export function SimulationHistory({
   receipts,
   verifiedDrafts,
@@ -205,6 +274,9 @@ export function SimulationHistory({
               <time dateTime={receipt.recordedAt}>
                 {receipt.recordedAt.slice(0, 16).replace('T', ' ')} UTC
               </time>
+              {receipt.measurement && (
+                <CampaignPerformance measurement={receipt.measurement} />
+              )}
             </li>
           ))}
         </ul>
