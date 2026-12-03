@@ -32,3 +32,5 @@ Start a new coding-agent session in this repository and instruct it: “Read AGE
 GitHub destination: [SteveWatson75/nordva](https://github.com/SteveWatson75/nordva). Feature changes use scoped pull requests. See state/progress.md for current CI evidence; repository protections remain owner-controlled and are not implied by these files. See [security](docs/security.md), [deployment](docs/deployment.md), [architecture](docs/architecture.md), [roadmap](state/roadmap.json), and [owner decisions](state/decisions-required.md).
 
 The P02-01 [retail data contract](docs/retail-data.md) includes a small canonical fixture and separately quarantined invalid records. The 100-style generator remains a later roadmap task.
+
+The local dashboard can generate a campaign draft for a selected SKU, review its commercial impact, approve or reject it, and record a simulated execution. Campaign controls require the migrated local PostgreSQL database and the Vite development server. The review endpoint accepts only same-origin requests over loopback. Its reviewer represents the local demo operator. It is not a production authentication integration.
