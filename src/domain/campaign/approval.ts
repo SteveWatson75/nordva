@@ -28,6 +28,13 @@ export const reviewableDraftSchema = z.strictObject({
   decision: draftDecisionSchema.nullable(),
 });
 
+export const campaignReviewEventSchema = z.strictObject({
+  actor: reviewer,
+  action: z.enum(['approve', 'reject', 'edit']),
+  recordedAt: z.date(),
+});
+export type CampaignReviewEvent = z.infer<typeof campaignReviewEventSchema>;
+
 export type ReviewableDraft = z.infer<typeof reviewableDraftSchema>;
 
 export function campaignDigest(draft: CampaignDraft) {
