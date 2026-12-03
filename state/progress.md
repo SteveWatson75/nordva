@@ -65,3 +65,5 @@ P03-03 claimed on task/p03-03-inventory-regression using the exclusive local loc
 2026-12-03 — PR #17 cleared independent rereview and full CI after eliminating database URL overrides, then merged at 8c606b009dda2bbf0504948c908584da610c3532. P07-03 adds session-based verification counts, keyboard and narrow-screen accessibility, and browser coverage of the full simulation journey. PR #18 awaits independent review and Chromium CI.
 
 2026-12-03 — Reconciled merged PR #18 and opened PR #19 for P08. It adds four pure marketing adapters, bounded retry and partial outcomes, and durable receipt evidence. Local verification passed with 112 unit tests. Independent review and full CI are pending.
+
+2026-12-03 — Reconciled merged PR #19 and opened PR #20 for P09. Added reproducible treatment and control outcomes, dashboard performance and evidence from synthetic campaign history. Local verification passed with 114 unit tests. Independent review and full CI are pending.
