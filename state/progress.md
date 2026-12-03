@@ -55,3 +55,5 @@ P03-03 claimed on task/p03-03-inventory-regression using the exclusive local loc
 2026-12-03 — Reconciled PR #12 as merged at 9f87b1a9338002bf8db59df306bfdc038d9f9f23. P06-01 implements snapshot freshness checks, ranked product grouping and verified campaign draft persistence. PR #13 awaits independent review and full CI including PostgreSQL integration.
 
 2026-12-03 — PR #13 passed full CI and independent review and merged at 9e675e5cc75f136439cc3b6e0fc5e77263f194bb. P06-02 adds durable suspended human review and revision-bound approval. PR #14 awaits review and PostgreSQL CI.
+
+2026-12-03 — PR #14 passed independent review and full CI and merged at 49437f1f7ce67cc5fadcedb652388a62130cdc47. P06-03 adds signed approval tokens, live synthetic-context revalidation, transactional decision audit and idempotent simulated execution. PR #15 awaits independent review and PostgreSQL CI.
