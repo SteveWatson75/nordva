@@ -21,6 +21,10 @@ npm run dev
 
 `npm run smoke` invokes a real Mastra workflow and offline mock agent, without credentials or paid calls. Browser at http://127.0.0.1:5173. `npm run verify` covers non-database checks. `npm run test:integration` requires real local PostgreSQL. Install browser once: `npx playwright install chromium`. All dependencies are exact and lockfile-backed.
 
+## Demonstration and handover
+
+Use the [five-minute demo guide](docs/demo-handover.md) for seed and reset commands, a rehearsed browser walkthrough, the architecture and pilot limitations.
+
 ## Resume development
 
 ```sh
