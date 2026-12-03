@@ -9,6 +9,7 @@ import {
   marketSchema,
   promotionSchema,
   retailDatasetSchema,
+  skuSchema,
 } from '../../domain/retail/schema.js';
 import {
   createStrategistReads,
@@ -20,6 +21,7 @@ import {
 const inputSchema = z
   .strictObject({
     marketId: marketSchema.shape.id,
+    skuId: skuSchema.shape.id.optional(),
     startsAt: promotionSchema.shape.startsAt,
     endsAt: promotionSchema.shape.endsAt,
   })
@@ -85,7 +87,11 @@ export function createCampaignDraftWorkflow(deps: DraftWorkflowDependencies) {
       );
       const groups = new Map<string, string[]>();
       for (const candidate of rankCampaignCandidates(snapshot).candidates) {
-        if (candidate.marketId !== market.id || !fresh.has(candidate.skuId))
+        if (
+          candidate.marketId !== market.id ||
+          !fresh.has(candidate.skuId) ||
+          (inputData.skuId && inputData.skuId !== candidate.skuId)
+        )
           continue;
         const group = groups.get(candidate.productId) ?? [];
         if (group.length < 25) group.push(candidate.skuId);
@@ -95,7 +101,9 @@ export function createCampaignDraftWorkflow(deps: DraftWorkflowDependencies) {
       for (const skuIds of groups.values()) {
         const scope: StrategistScope = {
           campaign: {
-            ...inputData,
+            marketId: inputData.marketId,
+            startsAt: inputData.startsAt,
+            endsAt: inputData.endsAt,
             currency: market.currency,
             channels: deps.channels,
             skuIds,
