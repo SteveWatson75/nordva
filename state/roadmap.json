@@ -440,16 +440,17 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "awaiting_review",
+      "status": "completed",
       "attemptCount": 2,
       "blocker": null,
       "issue": null,
       "pullRequest": "https://github.com/SteveWatson75/nordva/pull/7",
       "completionEvidence": [
-        "Local verification passed: 84 unit tests, formatting, lint, type checks, state validation, secret scan, guardrails, Vite build and deterministic Mastra smoke. IPC restrictions required direct Node loader invocation for TypeScript scripts."
+        "Local verification passed: 84 unit tests, formatting, lint, type checks, state validation, secret scan, guardrails, Vite build and deterministic Mastra smoke. IPC restrictions required direct Node loader invocation for TypeScript scripts.",
+        "PR #7 passed verify and diff-evidence, cleared independent review, and merged."
       ],
       "implementationCommit": "3206b01377146f000c58f1744f435637c8e98693",
-      "mergedCommit": null
+      "mergedCommit": "dab0abe4066ea494e6b04101366c332f52369e63"
     },
     {
       "id": "P04-02",
@@ -463,13 +464,15 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "pending",
+      "status": "awaiting_review",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
-      "pullRequest": null,
-      "completionEvidence": [],
-      "implementationCommit": null,
+      "pullRequest": "https://github.com/SteveWatson75/nordva/pull/8",
+      "completionEvidence": [
+        "Four focused strategy tests passed locally. PR opened for independent review and full CI."
+      ],
+      "implementationCommit": "4e6d723af784c1d768c552511644ffd50d748259",
       "mergedCommit": null
     },
     {
