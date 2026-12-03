@@ -657,12 +657,13 @@
       ],
       "verificationCommands": ["npm run verify"],
       "status": "awaiting_review",
-      "attemptCount": 1,
+      "attemptCount": 2,
       "blocker": null,
       "issue": null,
       "pullRequest": "https://github.com/SteveWatson75/nordva/pull/16",
       "completionEvidence": [
-        "Typecheck and Vite build passed. Updated the Chromium dashboard test to exercise filtering, selected-SKU details and demo safeguards."
+        "Typecheck and Vite build passed. Updated the Chromium dashboard test to exercise filtering, selected-SKU details and demo safeguards.",
+        "CI browser repair adds explicit filter labels and replaces cross-currency nominal ordering with unit-based ordering in the all-market view."
       ],
       "implementationCommit": "c4b0f82f960c1976e23e58c53b1b6df35eb753dc",
       "mergedCommit": null
