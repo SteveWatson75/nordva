@@ -61,3 +61,5 @@ P03-03 claimed on task/p03-03-inventory-regression using the exclusive local loc
 2026-12-03 — Reconciled PR #15 as merged at 1c6eca773bbac7db68e66097952550b8f8499057. P07-01 replaces the foundation screen with a filterable synthetic inventory dashboard and selected SKU details. PR #16 awaits independent review and Chromium CI.
 
 2026-12-03 — PR #16 cleared independent review and Chromium CI after filter-label and mixed-market ordering fixes, then merged at cc554d700716503aa8d3da1633b152c6336673a1. P07-02 connects the local campaign review UI to draft, approval and simulation services. PR #17 awaits independent review and full CI.
+
+2026-12-03 — PR #17 cleared independent rereview and full CI after eliminating database URL overrides, then merged at 8c606b009dda2bbf0504948c908584da610c3532. P07-03 adds session-based verification counts, keyboard and narrow-screen accessibility, and browser coverage of the full simulation journey. PR #18 awaits independent review and Chromium CI.

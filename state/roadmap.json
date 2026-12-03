@@ -681,17 +681,18 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "awaiting_review",
+      "status": "completed",
       "attemptCount": 1,
       "blocker": null,
       "issue": null,
       "pullRequest": "https://github.com/SteveWatson75/nordva/pull/17",
       "completionEvidence": [
         "Typecheck and production build passed. Playwright covers cross-origin rejection and actionable errors plus reject flow in full CI.",
-        "Independent review identified PostgreSQL connection query overrides; demo URL now requires a loopback IP and disallows query options, with unit coverage."
+        "Independent review identified PostgreSQL connection query overrides; demo URL now requires a loopback IP and disallows query options, with unit coverage.",
+        "PR cleared independent review and full CI and merged."
       ],
       "implementationCommit": "f8a81aec2c6161b8849849afc231b90dda0fceac",
-      "mergedCommit": null
+      "mergedCommit": "8c606b009dda2bbf0504948c908584da610c3532"
     },
     {
       "id": "P07-03",
@@ -705,13 +706,15 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "pending",
+      "status": "awaiting_review",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
-      "pullRequest": null,
-      "completionEvidence": [],
-      "implementationCommit": null,
+      "pullRequest": "https://github.com/SteveWatson75/nordva/pull/18",
+      "completionEvidence": [
+        "Typecheck and Vite build passed. Added full successful campaign journey and narrow-screen keyboard assertions to Chromium CI."
+      ],
+      "implementationCommit": "287ce34522a24ef15e7c87a9776c986211226ee3",
       "mergedCommit": null
     },
     {

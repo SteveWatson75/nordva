@@ -8,9 +8,11 @@ type Action = 'generate' | 'approve' | 'reject' | 'simulate';
 export function CampaignReview({
   candidate,
   onSimulation,
+  onDraftVerified,
 }: {
   candidate: RankedCandidate;
   onSimulation: (receipt: ExecutionReceipt) => void;
+  onDraftVerified: (id: string) => void;
 }) {
   const [result, setResult] = useState<CampaignConsoleResponse | null>(null);
   const [working, setWorking] = useState(false);
@@ -46,6 +48,7 @@ export function CampaignReview({
       }
       const updated = payload as CampaignConsoleResponse;
       setResult(updated);
+      if (action === 'generate') onDraftVerified(updated.record.id);
       if (updated.receipt) onSimulation(updated.receipt);
     } catch {
       setError(
@@ -124,6 +127,9 @@ export function CampaignReview({
               </>
             ) : (
               <>
+                <span role="status">
+                  Draft verified. Awaiting human review.
+                </span>
                 <button
                   className="primary"
                   type="button"
@@ -151,12 +157,27 @@ export function CampaignReview({
 
 export function SimulationHistory({
   receipts,
+  verifiedDrafts,
 }: {
   receipts: ExecutionReceipt[];
+  verifiedDrafts: number;
 }) {
   return (
     <section className="panel" aria-labelledby="simulation-history-heading">
       <h2 id="simulation-history-heading">Simulated execution history</h2>
+      <dl className="session-summary" aria-label="Session verification summary">
+        <div>
+          <dt>Drafts verified</dt>
+          <dd>{verifiedDrafts}</dd>
+        </div>
+        <div>
+          <dt>Executions simulated</dt>
+          <dd>{receipts.length}</dd>
+        </div>
+      </dl>
+      <p className="muted">
+        Verified drafts passed schema, inventory evidence and commercial checks.
+      </p>
       {receipts.length ? (
         <ul className="history-list">
           {receipts.map((receipt) => (
