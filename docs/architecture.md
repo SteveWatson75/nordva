@@ -38,3 +38,5 @@ A receipt recorded before the campaign start represents simulated scheduling. Th
 The inventory dashboard generates the deterministic NORDVA dataset in the browser and reuses the inventory ranking module. Its market and category filters apply to both available units and ranked overstock. Stock values are reported in units across markets to avoid mixing currencies. The selected SKU panel shows the ranking evidence, weeks against target and recent weekly unit sales.
 
 The all-market view orders by severity and excess units. A market-specific view keeps the domain ranking in that market's currency.
+
+The dashboard's campaign console runs in Vite development mode with a loopback-only browser endpoint and local PostgreSQL. It limits review to drafts generated in the same process, uses the synthetic snapshot clock and keeps approval tokens server-side. The database preserves drafts, review events and execution receipts. The dashboard lists completed simulations for the current page session.
