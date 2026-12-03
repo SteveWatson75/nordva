@@ -1,3 +1,4 @@
+import { measureSimulatedCampaign } from '../../domain/campaign/measurement.js';
 import { z } from 'zod';
 import {
   createApprovalTokenCodec,
@@ -13,6 +14,7 @@ import type { MarketingSimulator } from '../../domain/campaign/marketing-simulat
 import { retailDatasetSchema } from '../../domain/retail/schema.js';
 import {
   verifyCampaignDraft,
+  createStrategistReads,
   type StrategistScope,
 } from '../agents/strategist.js';
 
@@ -103,7 +105,22 @@ export function createCampaignExecution(
       ) {
         throw new Error('Campaign stock snapshot or execution window is stale');
       }
-      return simulateCampaign(record, data.asOf, now, deps.simulator);
+      const receipt = simulateCampaign(record, data.asOf, now, deps.simulator);
+      if (receipt.status === 'simulation_failed') return receipt;
+      const option = createStrategistReads(data, scope)
+        .options()
+        .find((item) => item.strategy === record.draft.strategy);
+      if (!option)
+        throw new Error('Measurement requires verified campaign expenditure');
+      return {
+        ...receipt,
+        measurement: measureSimulatedCampaign(
+          JSON.stringify([record.id, record.revision, receipt.digest]),
+          record.draft,
+          data,
+          option.proposal.spendMinor,
+        ),
+      };
     });
   };
 }
