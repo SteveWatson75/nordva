@@ -14,6 +14,8 @@ import {
   type MarketingSimulator,
 } from './marketing-simulator.js';
 
+import { campaignMeasurementSchema } from './measurement.js';
+
 const defaultSimulator = createMarketingSimulator();
 
 export const executionTokenSchema = z.string().regex(/^[a-f0-9]{64}$/);
@@ -27,6 +29,7 @@ export const executionReceiptSchema = z.strictObject({
   recordedAt: z.iso.datetime(),
   channels: z.array(promotionSchema.shape.channel).min(1).max(4),
   status: z.enum(['simulated', 'partially_simulated', 'simulation_failed']),
+  measurement: campaignMeasurementSchema.optional(),
   channelResults: z.array(channelSimulationSchema).min(1).max(4).optional(),
 });
 export type ExecutionReceipt = z.infer<typeof executionReceiptSchema>;
