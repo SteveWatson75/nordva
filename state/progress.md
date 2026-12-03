@@ -51,3 +51,5 @@ P03-03 claimed on task/p03-03-inventory-regression using the exclusive local loc
 2026-12-03 — PR #10 passed independent review and full CI and merged at 996ca121f4c8da15324dd9d1533891b6b2b1def0. P05-02 adds structured offline drafting and draft validation. PR #11 awaits independent review and CI.
 
 2026-12-03 — PR #11 passed independent review and full CI and merged at 3a9691055118457dc9c6da424650e811d806db40. P05-03 gates offline draft output on current commercial permissions, verified references and approved templates. Seven deterministic grounding cases and two revalidation and injection tests passed. PR #12 awaits independent review and CI.
+
+2026-12-03 — Reconciled PR #12 as merged at 9f87b1a9338002bf8db59df306bfdc038d9f9f23. P06-01 implements snapshot freshness checks, ranked product grouping and verified campaign draft persistence. PR #13 awaits independent review and full CI including PostgreSQL integration.

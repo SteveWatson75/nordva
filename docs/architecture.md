@@ -26,3 +26,5 @@ The campaign strategist is constructed per request with six read-only tools. The
 The offline draft entry point selects the first permitted strategy and approved segment in stable source order, renders conservative mock copy, and runs Mastra structured output against the Zod campaign draft contract. Missing strategies or audiences fail before inference.
 
 The campaign draft gate rechecks the proposal against current scoped commercial options, approved aggregate audiences, product associations and exact stock evidence. The offline prototype admits only approved campaign copy and approved assumptions and risks. It returns stable rejection codes for unverified output. Arbitrary copy requires a separate claim-verification design before it can enter this path.
+
+The campaign draft workflow uses a caller-supplied snapshot reader, clock and commercial policy. It ranks fresh overstock SKUs within one market and considers product groups in rank order, up to 25 SKUs per group. It saves the first grounded draft to PostgreSQL by Mastra run ID. Replaying a save with identical content is idempotent and changed content under the same ID is rejected.
