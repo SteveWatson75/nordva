@@ -36,3 +36,5 @@ The execution service accepts an approval token signed by a trusted server-side 
 A receipt recorded before the campaign start represents simulated scheduling. The execution boundary rejects a campaign once its end time is reached.
 
 The inventory dashboard generates the deterministic NORDVA dataset in the browser and reuses the inventory ranking module. Its market and category filters apply to both available units and ranked overstock. Stock values are reported in units across markets to avoid mixing currencies. The selected SKU panel shows the ranking evidence, weeks against target and recent weekly unit sales.
+
+The all-market view orders by severity and excess units. A market-specific view keeps the domain ranking in that market's currency.
