@@ -22,3 +22,5 @@ Development execution is a deterministic state selector and documented agent pro
 See decisions/0001-foundation.md for trade-offs and installed-version evidence in verification.md.
 
 The campaign strategist is constructed per request with six read-only tools. The caller supplies a validated synthetic snapshot, campaign scope, approved segment IDs and commercial inputs. Tools accept no model-supplied scope, return at most 25 rows per collection, and share a 12-call budget. Each asynchronous read receives cancellation and a one-second deadline. Providers must cooperate with cancellation to stop their underlying work. The initial strategist uses an offline Mastra mock.
+
+The offline draft entry point selects the first permitted strategy and approved segment in stable source order, renders conservative mock copy, and runs Mastra structured output against the Zod campaign draft contract. Missing strategies or audiences fail before inference.

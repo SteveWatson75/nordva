@@ -47,3 +47,5 @@ P03-03 claimed on task/p03-03-inventory-regression using the exclusive local loc
 2026-12-03 — PR #8 cleared independent review and full CI and merged at 6ec8a6d8e7c2a64be09b60d5e3415585872397f4. P04-03 adds boundary tests for net price rounding, minimum margin, currency, freshness, stock, overlap and invalid proposals. PR #9 is open for independent review and CI.
 
 2026-12-03 — Reconciled PR #9 as merged at c30b51e9c70a902dd290ebf1b924b66aa7d16d2c with main CI green. P05-01 adds one offline strategist with six scoped readers, per-request limits and asynchronous cancellation. PR #10 awaits independent review and CI.
+
+2026-12-03 — PR #10 passed independent review and full CI and merged at 996ca121f4c8da15324dd9d1533891b6b2b1def0. P05-02 adds structured offline drafting and draft validation. PR #11 awaits independent review and CI.
