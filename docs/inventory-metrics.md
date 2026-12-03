@@ -30,7 +30,7 @@ One row per recorded inventory observation (SKU/market pair). Pairs without an i
 - Missing sales rows → `missing_sales_data` flag (any gap in the window); with no observed weeks at all, velocity/target/excess/sell-through are `null` and severity is `unknown` instead of silently treating the gap as zero demand.
 - Zero stock → `no_stock` flag, severity `none`, value `0`; `weeksOfStock` is `null` when velocity is also zero (0/0 is undefined, never a fake zero).
 
-These semantics are asserted in `tests/unit/inventory-metrics.test.ts`, including a check against the P02-03 `zero_sales` scenario contract. P03-03 will run the full scenario regression suites; ranked candidates and explanations are P03-02.
+These semantics are asserted in `tests/unit/inventory-metrics.test.ts`, including a check against the P02-03 `zero_sales` scenario contract; ranked candidates and explanations are P03-02.
 
 ## Ranked campaign candidates (P03-02)
 
@@ -42,6 +42,18 @@ These semantics are asserted in `tests/unit/inventory-metrics.test.ts`, includin
 - The explanation string is rendered deterministically from the same values; strings are bounded data, never executable instructions.
 
 The P02-03 scenario expectations (`must_classify_overstock`, `must_not_classify_overstock`, `must_handle_zero_sales_safely`) are the acceptance targets for this output; P03-03 asserts them as regression tests.
+
+## Regression fixtures (P03-03)
+
+`tests/unit/inventory-regression.test.ts` pins the P03 engines against the full P02-03 difficult-scenario contract and closes the P03 acceptance criteria:
+
+- Every scenario expectation is checked at the inventory layer. `must_classify_overstock`, `must_not_classify_overstock`, `must_handle_zero_sales_safely` and `must_flag_incomplete_sizes` are asserted against `computeInventoryMetrics`/`rankCampaignCandidates`; the P04-owned expectations (`must_flag_stale_inventory`, `must_reject_commercial_option`, `must_reject_record`) assert that quarantined records never enter analysis and that the dataset still carries the facts the later commercial rejections rely on.
+- Exact metric values (target weeks and source, available stock, velocity, weeks of stock, target/excess, severity) are pinned for every scenario pair.
+- The zero/missing input matrix: observed zeroes, zeroes with window gaps, partial window coverage, no sales rows, zero stock, reserved equal to on-hand, zero stock with zero sales and missing price rows.
+- Category/market policy boundaries: the full category:market resolution matrix across layered policy shapes, distinct per-category and per-market defaults, end-to-end override application, severity grading exactly at the band edges, and policy-schema limit rejection.
+- Invariants over every scenario dataset: each inventory row lands in exactly one machine-readable outcome (candidate or closed-enum exclusion), ranks stay 1..n, identical input is byte-identical, and no numeric field is NaN or Infinity.
+
+Local result on 2026-11-30 (P03-03): `npm run verify:full` passed with 77 unit tests (13 inventory regression tests), one PostgreSQL 14.4 integration test and one Chromium test; dependency audit reported zero vulnerabilities.
 
 Local result on 2026-11-30 (P03-02): `npm run verify:full` passed with 64 unit tests (6 inventory ranking tests), one PostgreSQL 14.4 integration test and one Chromium test; dependency audit reported zero vulnerabilities.
 
