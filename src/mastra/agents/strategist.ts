@@ -229,9 +229,11 @@ function sameReferences(
   expected: readonly string[],
 ) {
   const values = new Set(actual);
+  const required = new Set(expected);
   return (
     values.size === actual.length &&
-    actual.length === expected.length &&
+    required.size === expected.length &&
+    values.size === required.size &&
     expected.every((value) => values.has(value))
   );
 }
