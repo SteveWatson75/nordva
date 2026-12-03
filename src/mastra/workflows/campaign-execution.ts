@@ -5,7 +5,10 @@ import {
   simulateCampaign,
   type ExecutionReceipt,
 } from '../../domain/campaign/execution.js';
-import type { ReviewableDraft } from '../../domain/campaign/approval.js';
+import {
+  campaignDigest,
+  type ReviewableDraft,
+} from '../../domain/campaign/approval.js';
 import { retailDatasetSchema } from '../../domain/retail/schema.js';
 import {
   verifyCampaignDraft,
@@ -44,8 +47,9 @@ export function createCampaignExecution(
       codec.assertValid(token, record, deps.now());
       if (existing) {
         if (
+          existing.draftId !== record.id ||
           existing.revision !== record.revision ||
-          existing.digest !== record.decision?.digest
+          existing.digest !== campaignDigest(record.draft)
         ) {
           throw new Error(
             'Campaign already executed under a different approval',
