@@ -350,3 +350,41 @@ button:disabled {
   font-size: 13px;
   margin-bottom: 8px;
 }
+.skip-link {
+  position: fixed;
+  inset: 12px auto auto 12px;
+  transform: translateY(calc(-100% - 24px));
+  z-index: 10;
+  background: white;
+  color: var(--dark);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+.skip-link:focus {
+  transform: none;
+}
+.session-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+.session-summary > div {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #e2ebe1;
+}
+.session-summary dd {
+  font-size: 24px;
+}
+@media (max-width: 480px) {
+  .filters {
+    flex-wrap: wrap;
+  }
+  .kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .kpis dt {
+    overflow-wrap: anywhere;
+  }
+}
