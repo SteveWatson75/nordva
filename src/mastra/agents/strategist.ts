@@ -167,13 +167,38 @@ export function createCampaignStrategist(
   });
 }
 
+function historicalAudience(reads: ReturnType<typeof createStrategistReads>) {
+  const segments = reads.segments();
+  const approvedIds = new Set(segments.map((segment) => segment.id));
+  const recent = reads
+    .history()
+    .filter(
+      (row) => row.impressions > 0 && approvedIds.has(row.audienceSegmentId),
+    )
+    .sort(
+      (a, b) =>
+        b.conversions / b.impressions - a.conversions / a.impressions ||
+        b.endsAt.localeCompare(a.endsAt) ||
+        a.id.localeCompare(b.id),
+    )[0];
+  return {
+    segment:
+      segments.find((segment) => segment.id === recent?.audienceSegmentId) ??
+      segments[0],
+    recent,
+  };
+}
+
+const historyAssumption = (id: string) =>
+  `Audience informed by simulated historical campaign ${id}.`;
+
 export async function generateOfflineCampaignDraft(
   snapshot: unknown,
   scope: StrategistScope,
 ): Promise<CampaignDraft> {
   const reads = createStrategistReads(snapshot, scope);
   const [option] = reads.options();
-  const [segment] = reads.segments();
+  const { segment, recent } = historicalAudience(reads);
   if (!option || !segment)
     throw new Error('No permitted strategy or approved audience for draft');
   const catalogue = reads.products();
@@ -198,7 +223,10 @@ export async function generateOfflineCampaignDraft(
       skuId: row.skuId,
       availableStock: row.availableStockUnits,
     })),
-    assumptions: [offlineCampaignCopy.assumption],
+    assumptions: [
+      offlineCampaignCopy.assumption,
+      ...(recent ? [historyAssumption(recent.id)] : []),
+    ],
     risks: [offlineCampaignCopy.risk],
     successMetrics: ['units_sold', 'gross_profit', 'stock_reduction'],
   };
@@ -305,6 +333,16 @@ export function verifyCampaignDraft(
     reasons.push('unverified_inventory');
   }
 
+  const historicallyGroundedAssumptions = new Set(
+    reads
+      .history()
+      .filter(
+        (row) =>
+          row.impressions > 0 &&
+          row.audienceSegmentId === draft.audienceSegmentId,
+      )
+      .map((row) => historyAssumption(row.id)),
+  );
   if (
     draft.name !== offlineCampaignCopy.name ||
     draft.emailSubject !== offlineCampaignCopy.emailSubject ||
@@ -312,7 +350,9 @@ export function verifyCampaignDraft(
     draft.pushCopy !== offlineCampaignCopy.pushCopy ||
     draft.creativeBrief !== offlineCampaignCopy.creativeBrief ||
     draft.assumptions.some(
-      (value) => value !== offlineCampaignCopy.assumption,
+      (value) =>
+        value !== offlineCampaignCopy.assumption &&
+        !historicallyGroundedAssumptions.has(value),
     ) ||
     draft.risks.some((value) => value !== offlineCampaignCopy.risk)
   ) {
