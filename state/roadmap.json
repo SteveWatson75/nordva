@@ -632,16 +632,17 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "awaiting_review",
+      "status": "completed",
       "attemptCount": 1,
       "blocker": null,
       "issue": null,
       "pullRequest": "https://github.com/SteveWatson75/nordva/pull/15",
       "completionEvidence": [
-        "PostgreSQL coverage added for approval rejection, current stock validation, interrupted retry, concurrent simulation, and durable audit."
+        "PostgreSQL coverage added for approval rejection, current stock validation, interrupted retry, concurrent simulation, and durable audit.",
+        "PR cleared independent review and full CI and merged."
       ],
       "implementationCommit": "0d1b1b5c7cdaf38d6b49e38205b4edebece1278b",
-      "mergedCommit": null
+      "mergedCommit": "1c6eca773bbac7db68e66097952550b8f8499057"
     },
     {
       "id": "P07-01",
@@ -655,13 +656,15 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "pending",
-      "attemptCount": 0,
+      "status": "awaiting_review",
+      "attemptCount": 1,
       "blocker": null,
       "issue": null,
-      "pullRequest": null,
-      "completionEvidence": [],
-      "implementationCommit": null,
+      "pullRequest": "https://github.com/SteveWatson75/nordva/pull/16",
+      "completionEvidence": [
+        "Typecheck and Vite build passed. Updated the Chromium dashboard test to exercise filtering, selected-SKU details and demo safeguards."
+      ],
+      "implementationCommit": "c4b0f82f960c1976e23e58c53b1b6df35eb753dc",
       "mergedCommit": null
     },
     {
