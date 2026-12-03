@@ -584,16 +584,17 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "awaiting_review",
+      "status": "completed",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
       "pullRequest": "https://github.com/SteveWatson75/nordva/pull/13",
       "completionEvidence": [
-        "Typecheck passed; PostgreSQL integration coverage added for save, idempotency, stale data and tampered output."
+        "Typecheck passed; PostgreSQL integration coverage added for save, idempotency, stale data and tampered output.",
+        "PR cleared independent review and full CI and merged."
       ],
       "implementationCommit": "18657c12d8862e0d202f0fa1efea8ba6a7919f1d",
-      "mergedCommit": null
+      "mergedCommit": "9e675e5cc75f136439cc3b6e0fc5e77263f194bb"
     },
     {
       "id": "P06-02",
@@ -607,13 +608,15 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "pending",
+      "status": "awaiting_review",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
-      "pullRequest": null,
-      "completionEvidence": [],
-      "implementationCommit": null,
+      "pullRequest": "https://github.com/SteveWatson75/nordva/pull/14",
+      "completionEvidence": [
+        "Typecheck passed; PostgreSQL coverage for suspended-run recovery, authenticated review, expiration, rejection, and edits."
+      ],
+      "implementationCommit": "c20c6293547c73152074b170ba713b718f5841c0",
       "mergedCommit": null
     },
     {
