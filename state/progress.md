@@ -43,3 +43,5 @@ P03-03 claimed on task/p03-03-inventory-regression using the exclusive local loc
 2026-12-03 — Reconciled PR #6 against GitHub main (4d36495c13733a1bacac855b81cbf96d4a9c2337, CI verify passed). P04-01 implements deterministic commercial constraints and seven policy/scenario tests. All 84 unit tests and the local verification components passed. Opened PR #7 for independent review and CI.
 
 2026-12-03 — PR #7 passed both GitHub checks and independent review, then merged at dab0abe4066ea494e6b04101366c332f52369e63. P04-02 enumerates six strategies and records deterministic commercial rejections per option. Four focused tests passed. PR #8 is open for independent review and CI.
+
+2026-12-03 — PR #8 cleared independent review and full CI and merged at 6ec8a6d8e7c2a64be09b60d5e3415585872397f4. P04-03 adds boundary tests for net price rounding, minimum margin, currency, freshness, stock, overlap and invalid proposals. PR #9 is open for independent review and CI.
