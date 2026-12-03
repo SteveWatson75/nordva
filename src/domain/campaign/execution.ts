@@ -7,6 +7,15 @@ import {
   type ReviewableDraft,
 } from './approval.js';
 
+import {
+  channelSimulationSchema,
+  createMarketingSimulator,
+  simulateMarketingChannels,
+  type MarketingSimulator,
+} from './marketing-simulator.js';
+
+const defaultSimulator = createMarketingSimulator();
+
 export const executionTokenSchema = z.string().regex(/^[a-f0-9]{64}$/);
 
 export const executionReceiptSchema = z.strictObject({
@@ -17,7 +26,8 @@ export const executionReceiptSchema = z.strictObject({
   snapshotAsOf: z.iso.datetime(),
   recordedAt: z.iso.datetime(),
   channels: z.array(promotionSchema.shape.channel).min(1).max(4),
-  status: z.literal('simulated'),
+  status: z.enum(['simulated', 'partially_simulated', 'simulation_failed']),
+  channelResults: z.array(channelSimulationSchema).min(1).max(4).optional(),
 });
 export type ExecutionReceipt = z.infer<typeof executionReceiptSchema>;
 
@@ -61,6 +71,7 @@ export function simulateCampaign(
   record: ReviewableDraft,
   snapshotAsOf: string,
   now: Date,
+  simulator: MarketingSimulator = defaultSimulator,
 ): ExecutionReceipt {
   if (
     record.decision?.status !== 'approved' ||
@@ -68,6 +79,21 @@ export function simulateCampaign(
   ) {
     throw new Error('Current campaign approval required');
   }
+  const channelResults = simulateMarketingChannels(
+    record.id,
+    record.revision,
+    record.draft.channels,
+    simulator,
+  );
+  const successful = channelResults.filter(
+    (result) => result.attempts.at(-1) === 'simulated',
+  ).length;
+  const status =
+    successful === channelResults.length
+      ? 'simulated'
+      : successful === 0
+        ? 'simulation_failed'
+        : 'partially_simulated';
   return executionReceiptSchema.parse({
     draftId: record.id,
     revision: record.revision,
@@ -76,6 +102,7 @@ export function simulateCampaign(
     snapshotAsOf,
     channels: record.draft.channels,
     recordedAt: now.toISOString(),
-    status: 'simulated',
+    status,
+    channelResults,
   });
 }
