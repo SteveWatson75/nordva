@@ -1018,16 +1018,17 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "awaiting_review",
+      "status": "completed",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
       "pullRequest": "https://github.com/SteveWatson75/nordva/pull/23",
       "completionEvidence": [
-        "Local verification passed with 115 unit tests. Seed/reset reproduced the dataset checksum. Demo CLI rejected a 50% offer against the 10% cap."
+        "Local verification passed with 115 unit tests. Seed/reset reproduced the dataset checksum. Demo CLI rejected a 50% offer against the 10% cap.",
+        "PR #23 cleared independent review and full CI including clean PostgreSQL migrations and Chromium rehearsal, then merged."
       ],
       "implementationCommit": "7c9d2d9417413b52a68b7fa4cc4eed7705953eeb",
-      "mergedCommit": null
+      "mergedCommit": "33e395ac46a2f241cac6840cce6d2db762f40b43"
     },
     {
       "id": "P12-02",
@@ -1041,16 +1042,17 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "awaiting_review",
+      "status": "completed",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
       "pullRequest": "https://github.com/SteveWatson75/nordva/pull/23",
       "completionEvidence": [
-        "Local verification passed with 115 unit tests. Seed/reset reproduced the dataset checksum. Demo CLI rejected a 50% offer against the 10% cap."
+        "Local verification passed with 115 unit tests. Seed/reset reproduced the dataset checksum. Demo CLI rejected a 50% offer against the 10% cap.",
+        "PR #23 cleared independent review and full CI including clean PostgreSQL migrations and Chromium rehearsal, then merged."
       ],
       "implementationCommit": "7c9d2d9417413b52a68b7fa4cc4eed7705953eeb",
-      "mergedCommit": null
+      "mergedCommit": "33e395ac46a2f241cac6840cce6d2db762f40b43"
     },
     {
       "id": "P12-03",
@@ -1064,16 +1066,17 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "awaiting_review",
+      "status": "completed",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
       "pullRequest": "https://github.com/SteveWatson75/nordva/pull/23",
       "completionEvidence": [
-        "Local verification passed with 115 unit tests. Seed/reset reproduced the dataset checksum. Demo CLI rejected a 50% offer against the 10% cap."
+        "Local verification passed with 115 unit tests. Seed/reset reproduced the dataset checksum. Demo CLI rejected a 50% offer against the 10% cap.",
+        "PR #23 cleared independent review and full CI including clean PostgreSQL migrations and Chromium rehearsal, then merged."
       ],
       "implementationCommit": "7c9d2d9417413b52a68b7fa4cc4eed7705953eeb",
-      "mergedCommit": null
+      "mergedCommit": "33e395ac46a2f241cac6840cce6d2db762f40b43"
     }
   ]
 }
