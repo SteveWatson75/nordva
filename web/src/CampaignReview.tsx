@@ -110,7 +110,13 @@ export function CampaignReview({
           </p>
           <div className="campaign-actions">
             {result.receipt ? (
-              <span role="status">Simulation recorded</span>
+              <span role="status">
+                {result.receipt.status === 'simulated'
+                  ? 'Simulation recorded'
+                  : result.receipt.status === 'partially_simulated'
+                    ? 'Partial simulation recorded'
+                    : 'Simulation failed on all channels'}
+              </span>
             ) : record?.decision?.status === 'rejected' ? (
               <span role="status">Draft rejected</span>
             ) : record?.decision?.status === 'approved' ? (
@@ -183,6 +189,19 @@ export function SimulationHistory({
           {receipts.map((receipt) => (
             <li key={receipt.draftId}>
               <strong>{receipt.channels.join(', ')} simulation</strong>
+              {receipt.channelResults?.some(
+                (result) => result.attempts.at(-1) !== 'simulated',
+              ) && (
+                <ul>
+                  {receipt.channelResults.map((result) => (
+                    <li key={result.channel}>
+                      {result.channel.replaceAll('_', ' ')} ·{' '}
+                      {result.attempts.at(-1)?.replaceAll('_', ' ')} ·{' '}
+                      {result.attempts.length} attempts
+                    </li>
+                  ))}
+                </ul>
+              )}
               <time dateTime={receipt.recordedAt}>
                 {receipt.recordedAt.slice(0, 16).replace('T', ' ')} UTC
               </time>

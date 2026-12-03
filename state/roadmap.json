@@ -706,16 +706,17 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "awaiting_review",
+      "status": "completed",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
       "pullRequest": "https://github.com/SteveWatson75/nordva/pull/18",
       "completionEvidence": [
-        "Typecheck and Vite build passed. Added full successful campaign journey and narrow-screen keyboard assertions to Chromium CI."
+        "Typecheck and Vite build passed. Added full successful campaign journey and narrow-screen keyboard assertions to Chromium CI.",
+        "PR #18 passed independent review and full CI and merged."
       ],
       "implementationCommit": "287ce34522a24ef15e7c87a9776c986211226ee3",
-      "mergedCommit": null
+      "mergedCommit": "f7f9dcad50599c088e66d565e93a5d9b26e8e4a4"
     },
     {
       "id": "P08-01",
@@ -729,13 +730,15 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "pending",
+      "status": "awaiting_review",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
-      "pullRequest": null,
-      "completionEvidence": [],
-      "implementationCommit": null,
+      "pullRequest": "https://github.com/SteveWatson75/nordva/pull/19",
+      "completionEvidence": [
+        "Local verification passed, including 112 unit tests. PostgreSQL and Chromium are covered by GitHub CI."
+      ],
+      "implementationCommit": "acea9c84a12972445623058a6584ba4a3c5fb18d",
       "mergedCommit": null
     },
     {
@@ -750,13 +753,15 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "pending",
+      "status": "awaiting_review",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
-      "pullRequest": null,
-      "completionEvidence": [],
-      "implementationCommit": null,
+      "pullRequest": "https://github.com/SteveWatson75/nordva/pull/19",
+      "completionEvidence": [
+        "Local verification passed, including 112 unit tests. PostgreSQL and Chromium are covered by GitHub CI."
+      ],
+      "implementationCommit": "acea9c84a12972445623058a6584ba4a3c5fb18d",
       "mergedCommit": null
     },
     {
@@ -771,13 +776,15 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "pending",
+      "status": "awaiting_review",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
-      "pullRequest": null,
-      "completionEvidence": [],
-      "implementationCommit": null,
+      "pullRequest": "https://github.com/SteveWatson75/nordva/pull/19",
+      "completionEvidence": [
+        "Local verification passed, including 112 unit tests. PostgreSQL and Chromium are covered by GitHub CI."
+      ],
+      "implementationCommit": "acea9c84a12972445623058a6584ba4a3c5fb18d",
       "mergedCommit": null
     },
     {

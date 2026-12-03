@@ -15,6 +15,7 @@ import {
   type ReviewableDraft,
 } from '../../src/domain/campaign/approval.js';
 import { createApprovalTokenCodec } from '../../src/domain/campaign/execution.js';
+import { createMarketingSimulator } from '../../src/domain/campaign/marketing-simulator.js';
 import { commercialStrategies } from '../../src/domain/commercial/options.js';
 import { buildScenarioContract } from '../../src/domain/scenarios/cases.js';
 import {
@@ -42,7 +43,7 @@ it('rejects invalid approvals and changed stock, then records exactly one recove
       marketId: 'SE',
       currency: 'SEK',
       skuIds: ['SKU_SEASONAL_01'],
-      channels: ['email'],
+      channels: ['email', 'push'],
       startsAt: snapshot.asOf,
       endsAt: '2026-12-01T00:00:00Z',
     },
@@ -55,7 +56,7 @@ it('rejects invalid approvals and changed stock, then records exactly one recove
       allowedSeasons: ['spring_summer'],
       requiredSizes: [],
       markets: {
-        SE: { currency: 'SEK', budgetMinor: 100, channels: ['email'] },
+        SE: { currency: 'SEK', budgetMinor: 100, channels: ['email', 'push'] },
       },
     },
     strategyConfig: {
@@ -75,11 +76,27 @@ it('rejects invalid approvals and changed stock, then records exactly one recove
   const codec = createApprovalTokenCodec(key);
   let mode: 'changed_stock' | 'interrupted' | 'valid' = 'changed_stock';
   let reads = 0;
+  let attempts = 0;
+  const adapters = createMarketingSimulator({
+    email: ['temporary_failure', 'simulated'],
+    push: ['permanent_failure'],
+  });
   const createExecutor = () =>
     createCampaignExecution(
       {
         ...createCampaignExecutionStore(db),
         now: () => time,
+        simulator: {
+          ...adapters,
+          email: (request) => {
+            attempts++;
+            return adapters.email(request);
+          },
+          push: (request) => {
+            attempts++;
+            return adapters.push(request);
+          },
+        },
         loadCurrentContext: async () => {
           reads++;
           if (mode === 'interrupted')
@@ -171,6 +188,7 @@ it('rejects invalid approvals and changed stock, then records exactly one recove
       'temporarily unavailable',
     );
     expect(await receipts()).toHaveLength(0);
+    expect(attempts).toBe(0);
 
     mode = 'valid';
     const before = reads;
@@ -181,13 +199,18 @@ it('rejects invalid approvals and changed stock, then records exactly one recove
     expect(first).toMatchObject({
       draftId: id,
       revision: 4,
-      status: 'simulated',
+      status: 'partially_simulated',
+      channelResults: [
+        { channel: 'email', attempts: ['temporary_failure', 'simulated'] },
+        { channel: 'push', attempts: ['permanent_failure'] },
+      ],
       reviewer: 'test-human',
     });
     expect(second).toEqual(first);
     expect(await createExecutor()({ id, token })).toEqual(first);
     expect(reads - before).toBe(1);
-    expect(await receipts()).toHaveLength(1);
+    expect(attempts).toBe(3);
+    expect(await receipts()).toEqual([{ draftId: id, receipt: first }]);
     expect(
       await db
         .select()
