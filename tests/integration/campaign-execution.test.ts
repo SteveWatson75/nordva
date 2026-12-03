@@ -200,6 +200,7 @@ it('rejects invalid approvals and changed stock, then records exactly one recove
       draftId: id,
       revision: 4,
       status: 'partially_simulated',
+      measurement: { version: 1, resultType: 'simulated', currency: 'SEK' },
       channelResults: [
         { channel: 'email', attempts: ['temporary_failure', 'simulated'] },
         { channel: 'push', attempts: ['permanent_failure'] },
