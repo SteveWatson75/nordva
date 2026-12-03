@@ -9,6 +9,7 @@ import {
   campaignDigest,
   type ReviewableDraft,
 } from '../../domain/campaign/approval.js';
+import type { MarketingSimulator } from '../../domain/campaign/marketing-simulator.js';
 import { retailDatasetSchema } from '../../domain/retail/schema.js';
 import {
   verifyCampaignDraft,
@@ -22,6 +23,7 @@ const request = z.strictObject({
 
 export interface CampaignExecutionDependencies {
   now(): Date;
+  simulator?: MarketingSimulator;
   loadCurrentContext(
     draft: ReviewableDraft,
     signal: AbortSignal,
@@ -101,7 +103,7 @@ export function createCampaignExecution(
       ) {
         throw new Error('Campaign stock snapshot or execution window is stale');
       }
-      return simulateCampaign(record, data.asOf, now);
+      return simulateCampaign(record, data.asOf, now, deps.simulator);
     });
   };
 }
