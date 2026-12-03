@@ -21,10 +21,13 @@ test('inventory dashboard exposes scope and responds to filters and selection', 
   const table = page.getByRole('table');
   await expect(table.getByRole('row')).toHaveCount(11);
   const selected = table.getByRole('button').nth(1);
-  const title = await selected.innerText();
+  const sku = await selected.locator('small').innerText();
   await selected.click();
   await expect(selected).toHaveAttribute('aria-pressed', 'true');
-  const detail = page.getByRole('region', { name: title.split('\n')[0] });
+  const detail = page
+    .getByRole('region')
+    .filter({ has: page.getByRole('heading', { name: 'Why it ranks' }) });
+  await expect(detail.getByText(sku, { exact: true })).toBeVisible();
   await expect(
     detail.getByRole('heading', { name: 'Why it ranks' }),
   ).toBeVisible();
