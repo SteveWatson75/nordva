@@ -156,3 +156,18 @@ describe('deterministic campaign grounding', () => {
     });
   });
 });
+
+it('rejects adding a channel when the trusted proposal repeats a channel', async () => {
+  const { snapshot, scope } = setup();
+  const draft = await generateOfflineCampaignDraft(snapshot, scope);
+  scope.campaign.channels = ['email', 'email'];
+  expect(
+    verifyCampaignDraft(snapshot, scope, {
+      ...draft,
+      channels: ['email', 'push'],
+    }),
+  ).toEqual({
+    permitted: false,
+    reasons: ['commercial_option_not_permitted'],
+  });
+});
