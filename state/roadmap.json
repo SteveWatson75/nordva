@@ -561,7 +561,7 @@
       ],
       "verificationCommands": ["npm run verify"],
       "status": "awaiting_review",
-      "attemptCount": 0,
+      "attemptCount": 1,
       "blocker": null,
       "issue": null,
       "pullRequest": "https://github.com/SteveWatson75/nordva/pull/12",
