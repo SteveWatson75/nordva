@@ -1,6 +1,10 @@
 import { isDeepStrictEqual } from 'node:util';
-import { eq } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 import type { createDatabase } from './client.js';
+import {
+  reviewableDraftSchema,
+  type ReviewableDraft,
+} from '../domain/campaign/approval.js';
 import { campaignDrafts } from './schema.js';
 import {
   storedCampaignDraftSchema,
@@ -25,6 +29,38 @@ export function createCampaignDraftStore(
         .where(eq(campaignDrafts.id, valid.id));
       if (!existing || !isDeepStrictEqual(existing.draft, valid.draft))
         throw new Error('Campaign draft ID already has different content');
+    },
+    async getReviewableDraft(id: string) {
+      const [row] = await db
+        .select({
+          id: campaignDrafts.id,
+          draft: campaignDrafts.draft,
+          revision: campaignDrafts.revision,
+          decision: campaignDrafts.decision,
+        })
+        .from(campaignDrafts)
+        .where(eq(campaignDrafts.id, id));
+      return row ? reviewableDraftSchema.parse(row) : null;
+    },
+    async saveDecision(record: ReviewableDraft, expectedRevision: number) {
+      const valid = reviewableDraftSchema.parse(record);
+      if (valid.revision !== expectedRevision + 1)
+        throw new Error('Review revision must advance by one');
+      const updated = await db
+        .update(campaignDrafts)
+        .set({
+          draft: valid.draft,
+          revision: valid.revision,
+          decision: valid.decision,
+        })
+        .where(
+          and(
+            eq(campaignDrafts.id, valid.id),
+            eq(campaignDrafts.revision, expectedRevision),
+          ),
+        )
+        .returning({ id: campaignDrafts.id });
+      return updated.length === 1;
     },
     async getDraft(id: string) {
       const [row] = await db

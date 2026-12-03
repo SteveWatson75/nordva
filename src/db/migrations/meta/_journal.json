@@ -15,6 +15,13 @@
       "when": 1796294273804,
       "tag": "0001_bouncy_tiger_shark",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796294535962,
+      "tag": "0002_late_justice",
+      "breakpoints": true
     }
   ]
 }
