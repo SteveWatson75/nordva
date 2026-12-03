@@ -874,16 +874,17 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "awaiting_review",
+      "status": "completed",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
       "pullRequest": "https://github.com/SteveWatson75/nordva/pull/21",
       "completionEvidence": [
-        "Local verification and 115 unit tests passed, including all 12 deterministic campaign baseline cases."
+        "Local verification and 115 unit tests passed, including all 12 deterministic campaign baseline cases.",
+        "PR #21 passed independent review and full CI and merged."
       ],
       "implementationCommit": "617dfae6515a88d5e72a753c1af5bec1227ad4b6",
-      "mergedCommit": null
+      "mergedCommit": "68bc32732110dab4e4bd93c392509e918671ce7b"
     },
     {
       "id": "P10-02",
@@ -897,16 +898,17 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "awaiting_review",
+      "status": "completed",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
       "pullRequest": "https://github.com/SteveWatson75/nordva/pull/21",
       "completionEvidence": [
-        "Local verification and 115 unit tests passed, including all 12 deterministic campaign baseline cases."
+        "Local verification and 115 unit tests passed, including all 12 deterministic campaign baseline cases.",
+        "PR #21 passed independent review and full CI and merged."
       ],
       "implementationCommit": "617dfae6515a88d5e72a753c1af5bec1227ad4b6",
-      "mergedCommit": null
+      "mergedCommit": "68bc32732110dab4e4bd93c392509e918671ce7b"
     },
     {
       "id": "P10-03",
@@ -920,16 +922,17 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "awaiting_review",
+      "status": "completed",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
       "pullRequest": "https://github.com/SteveWatson75/nordva/pull/21",
       "completionEvidence": [
-        "Local verification and 115 unit tests passed, including all 12 deterministic campaign baseline cases."
+        "Local verification and 115 unit tests passed, including all 12 deterministic campaign baseline cases.",
+        "PR #21 passed independent review and full CI and merged."
       ],
       "implementationCommit": "617dfae6515a88d5e72a753c1af5bec1227ad4b6",
-      "mergedCommit": null
+      "mergedCommit": "68bc32732110dab4e4bd93c392509e918671ce7b"
     },
     {
       "id": "P11-01",
@@ -943,13 +946,15 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "pending",
+      "status": "awaiting_review",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
-      "pullRequest": null,
-      "completionEvidence": [],
-      "implementationCommit": null,
+      "pullRequest": "https://github.com/SteveWatson75/nordva/pull/22",
+      "completionEvidence": [
+        "Enterprise readiness design, primary documentation references, operational ownership, cost drivers and phased pilot gates. Local verification passed with 115 unit tests."
+      ],
+      "implementationCommit": "7a9e2777c776221cdb4741b6cb3906f860132717",
       "mergedCommit": null
     },
     {
@@ -964,13 +969,15 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "pending",
+      "status": "awaiting_review",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
-      "pullRequest": null,
-      "completionEvidence": [],
-      "implementationCommit": null,
+      "pullRequest": "https://github.com/SteveWatson75/nordva/pull/22",
+      "completionEvidence": [
+        "Enterprise readiness design, primary documentation references, operational ownership, cost drivers and phased pilot gates. Local verification passed with 115 unit tests."
+      ],
+      "implementationCommit": "7a9e2777c776221cdb4741b6cb3906f860132717",
       "mergedCommit": null
     },
     {
@@ -985,13 +992,15 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "pending",
+      "status": "awaiting_review",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
-      "pullRequest": null,
-      "completionEvidence": [],
-      "implementationCommit": null,
+      "pullRequest": "https://github.com/SteveWatson75/nordva/pull/22",
+      "completionEvidence": [
+        "Enterprise readiness design, primary documentation references, operational ownership, cost drivers and phased pilot gates. Local verification passed with 115 unit tests."
+      ],
+      "implementationCommit": "7a9e2777c776221cdb4741b6cb3906f860132717",
       "mergedCommit": null
     },
     {
