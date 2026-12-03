@@ -128,6 +128,10 @@ function App() {
   const [selectedKey, setSelectedKey] = useState('');
   const [limit, setLimit] = useState(10);
   const [receipts, setReceipts] = useState<ExecutionReceipt[]>([]);
+  const [verifiedDrafts, setVerifiedDrafts] = useState(() => new Set<string>());
+  function recordVerifiedDraft(id: string) {
+    setVerifiedDrafts((previous) => new Set([...previous, id]));
+  }
   function recordSimulation(receipt: ExecutionReceipt) {
     setReceipts((history) => [
       receipt,
@@ -169,6 +173,9 @@ function App() {
 
   return (
     <>
+      <a className="skip-link" href="#dashboard-main">
+        Skip to dashboard
+      </a>
       <header className="masthead">
         <div className="brand">
           NORDVA <span>Retail operations</span>
@@ -178,7 +185,7 @@ function App() {
           <time dateTime={data.asOf}>{data.asOf.slice(0, 10)}</time>
         </div>
       </header>
-      <main>
+      <main id="dashboard-main" tabIndex={-1}>
         <div className="title-row">
           <div>
             <p className="eyebrow">Inventory</p>
@@ -245,7 +252,12 @@ function App() {
                 <p>No overstock matches these filters.</p>
               ) : (
                 <>
-                  <div className="table-scroll">
+                  <div
+                    className="table-scroll"
+                    tabIndex={0}
+                    role="region"
+                    aria-label="Ranked opportunity table"
+                  >
                     <table>
                       <thead>
                         <tr>
@@ -321,10 +333,14 @@ function App() {
                   key={keyOf(selected)}
                   candidate={selected}
                   onSimulation={recordSimulation}
+                  onDraftVerified={recordVerifiedDraft}
                 />
               </>
             )}
-            <SimulationHistory receipts={receipts} />
+            <SimulationHistory
+              receipts={receipts}
+              verifiedDrafts={verifiedDrafts.size}
+            />
           </div>
         </div>
         <footer aria-label="Execution safeguards">
