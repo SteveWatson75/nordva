@@ -20,3 +20,5 @@ Business rules stay outside Mastra. External providers and adapters are injected
 Development execution is a deterministic state selector and documented agent procedure, completely separate from the application agent. One local lock; atomic roadmap writes; no distributed coordination or general-purpose orchestration engine. Human oversight is a prerequisite for campaign execution and governance edits.
 
 See decisions/0001-foundation.md for trade-offs and installed-version evidence in verification.md.
+
+The campaign strategist is constructed per request with six read-only tools. The caller supplies a validated synthetic snapshot, campaign scope, approved segment IDs and commercial inputs. Tools accept no model-supplied scope, return at most 25 rows per collection, and share a 12-call budget. Each asynchronous read receives cancellation and a one-second deadline. Providers must cooperate with cancellation to stop their underlying work. The initial strategist uses an offline Mastra mock.
