@@ -7,7 +7,7 @@ import { migrate } from 'drizzle-orm/node-postgres/migrator';
 import { expect, it } from 'vitest';
 import { createCampaignDraftStore } from '../../src/db/campaign-drafts.js';
 import { createDatabase } from '../../src/db/client.js';
-import { campaignDrafts } from '../../src/db/schema.js';
+import { campaignDrafts, campaignReviewEvents } from '../../src/db/schema.js';
 import { hasCurrentApproval } from '../../src/domain/campaign/approval.js';
 import type { CampaignDraft } from '../../src/domain/campaign/draft.js';
 import {
@@ -165,6 +165,9 @@ it('restores suspended review from PostgreSQL and enforces reviewer, revision, e
     expect(hasCurrentApproval(await read(), time)).toBe(false);
   } finally {
     try {
+      await db
+        .delete(campaignReviewEvents)
+        .where(eq(campaignReviewEvents.draftId, id));
       await db.delete(campaignDrafts).where(eq(campaignDrafts.id, id));
     } finally {
       await app.getStorage()?.close();

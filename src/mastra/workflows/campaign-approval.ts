@@ -10,6 +10,7 @@ import {
   hasCurrentApproval,
   reviewableDraftSchema,
   type ReviewableDraft,
+  type CampaignReviewEvent,
 } from '../../domain/campaign/approval.js';
 
 const reviewTarget = reviewableDraftSchema
@@ -31,6 +32,7 @@ export interface CampaignApprovalDependencies {
   saveDecision(
     record: ReviewableDraft,
     expectedRevision: number,
+    event: CampaignReviewEvent,
   ): Promise<boolean>;
   authenticateReviewer(
     context: RequestContext,
@@ -107,7 +109,13 @@ export function createCampaignApprovalWorkflow(
         throw new Error('Invalid review action');
       }
 
-      if (!(await deps.saveDecision(next, current.revision)))
+      if (
+        !(await deps.saveDecision(next, current.revision, {
+          actor,
+          action: resumeData.action,
+          recordedAt: now,
+        }))
+      )
         throw new Error('Campaign review was superseded');
       return reviewableDraftSchema.parse(next);
     },

@@ -608,16 +608,17 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "awaiting_review",
+      "status": "completed",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
       "pullRequest": "https://github.com/SteveWatson75/nordva/pull/14",
       "completionEvidence": [
-        "Typecheck passed; PostgreSQL coverage for suspended-run recovery, authenticated review, expiration, rejection, and edits."
+        "Typecheck passed; PostgreSQL coverage for suspended-run recovery, authenticated review, expiration, rejection, and edits.",
+        "PR cleared independent review and full CI and merged."
       ],
       "implementationCommit": "c20c6293547c73152074b170ba713b718f5841c0",
-      "mergedCommit": null
+      "mergedCommit": "49437f1f7ce67cc5fadcedb652388a62130cdc47"
     },
     {
       "id": "P06-03",
@@ -631,13 +632,15 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "pending",
-      "attemptCount": 0,
+      "status": "awaiting_review",
+      "attemptCount": 1,
       "blocker": null,
       "issue": null,
-      "pullRequest": null,
-      "completionEvidence": [],
-      "implementationCommit": null,
+      "pullRequest": "https://github.com/SteveWatson75/nordva/pull/15",
+      "completionEvidence": [
+        "PostgreSQL coverage added for approval rejection, current stock validation, interrupted retry, concurrent simulation, and durable audit."
+      ],
+      "implementationCommit": "0d1b1b5c7cdaf38d6b49e38205b4edebece1278b",
       "mergedCommit": null
     },
     {
