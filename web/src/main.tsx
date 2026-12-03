@@ -5,6 +5,8 @@ import {
   type RankedCandidate,
 } from '../../src/domain/inventory/ranking.js';
 import { generateSyntheticDataset } from '../../src/domain/synthetic/generator.js';
+import type { ExecutionReceipt } from '../../src/domain/campaign/execution.js';
+import { CampaignReview, SimulationHistory } from './CampaignReview.js';
 import './style.css';
 
 const data = generateSyntheticDataset();
@@ -125,6 +127,13 @@ function App() {
   const [category, setCategory] = useState('');
   const [selectedKey, setSelectedKey] = useState('');
   const [limit, setLimit] = useState(10);
+  const [receipts, setReceipts] = useState<ExecutionReceipt[]>([]);
+  function recordSimulation(receipt: ExecutionReceipt) {
+    setReceipts((history) => [
+      receipt,
+      ...history.filter((row) => row.draftId !== receipt.draftId),
+    ]);
+  }
   const matches = (item: { marketId: string; metrics: { category: string } }) =>
     (!market || item.marketId === market) &&
     (!category || item.metrics.category === category);
@@ -304,7 +313,19 @@ function App() {
               )}
             </section>
           </div>
-          {selected && <OpportunityDetail candidate={selected} />}
+          <div className="inventory">
+            {selected && (
+              <>
+                <OpportunityDetail candidate={selected} />
+                <CampaignReview
+                  key={keyOf(selected)}
+                  candidate={selected}
+                  onSimulation={recordSimulation}
+                />
+              </>
+            )}
+            <SimulationHistory receipts={receipts} />
+          </div>
         </div>
         <footer aria-label="Execution safeguards">
           Paid execution disabled · External campaign writes disabled · No
