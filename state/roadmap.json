@@ -656,17 +656,18 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "awaiting_review",
+      "status": "completed",
       "attemptCount": 2,
       "blocker": null,
       "issue": null,
       "pullRequest": "https://github.com/SteveWatson75/nordva/pull/16",
       "completionEvidence": [
         "Typecheck and Vite build passed. Updated the Chromium dashboard test to exercise filtering, selected-SKU details and demo safeguards.",
-        "CI browser repair adds explicit filter labels and replaces cross-currency nominal ordering with unit-based ordering in the all-market view."
+        "CI browser repair adds explicit filter labels and replaces cross-currency nominal ordering with unit-based ordering in the all-market view.",
+        "PR cleared independent review and full CI and merged."
       ],
       "implementationCommit": "c4b0f82f960c1976e23e58c53b1b6df35eb753dc",
-      "mergedCommit": null
+      "mergedCommit": "cc554d700716503aa8d3da1633b152c6336673a1"
     },
     {
       "id": "P07-02",
@@ -680,13 +681,15 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "pending",
+      "status": "awaiting_review",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
-      "pullRequest": null,
-      "completionEvidence": [],
-      "implementationCommit": null,
+      "pullRequest": "https://github.com/SteveWatson75/nordva/pull/17",
+      "completionEvidence": [
+        "Typecheck and production build passed. Playwright covers cross-origin rejection and actionable errors plus reject flow in full CI."
+      ],
+      "implementationCommit": "f8a81aec2c6161b8849849afc231b90dda0fceac",
       "mergedCommit": null
     },
     {
