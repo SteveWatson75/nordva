@@ -36,17 +36,24 @@ export const consoleActionSchema = z.discriminatedUnion('action', [
 
 export class ConsoleError extends Error {}
 
-export function createCampaignConsole(databaseUrl: string) {
-  assertOfflineEnvironment(process.env);
-  const database = new URL(databaseUrl);
+export function parseDemoDatabaseUrl(value: string) {
+  const database = new URL(value);
   if (
     !['postgres:', 'postgresql:'].includes(database.protocol) ||
-    !['127.0.0.1', 'localhost', '[::1]'].includes(database.hostname)
+    !['127.0.0.1', '[::1]'].includes(database.hostname) ||
+    database.search ||
+    database.hash
   ) {
     throw new ConsoleError(
-      'The synthetic demo requires a loopback PostgreSQL database.',
+      'Set DATABASE_URL to a loopback PostgreSQL IP without connection options.',
     );
   }
+  return database.href;
+}
+
+export function createCampaignConsole(databaseUrl: string) {
+  assertOfflineEnvironment(process.env);
+  const localDatabaseUrl = parseDemoDatabaseUrl(databaseUrl);
   const snapshot = generateSyntheticDataset();
   const ranking = rankCampaignCandidates(snapshot);
   const createdAt = Date.now();
@@ -74,11 +81,11 @@ export function createCampaignConsole(databaseUrl: string) {
       commercialStrategies.map((strategy) => [strategy, 0]),
     ),
   };
-  const { db, pool } = createDatabase(databaseUrl);
+  const { db, pool } = createDatabase(localDatabaseUrl);
   const drafts = createCampaignDraftStore(db);
   const storage = new PostgresStore({
     id: 'demo-console',
-    connectionString: databaseUrl,
+    connectionString: localDatabaseUrl,
     schemaName: 'mastra',
   });
   const app = new Mastra({
