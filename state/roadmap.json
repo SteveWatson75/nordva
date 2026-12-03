@@ -633,12 +633,12 @@
       ],
       "verificationCommands": ["npm run verify"],
       "status": "awaiting_review",
-      "attemptCount": 0,
+      "attemptCount": 1,
       "blocker": null,
       "issue": null,
       "pullRequest": "https://github.com/SteveWatson75/nordva/pull/15",
       "completionEvidence": [
-        "Typecheck passed; PostgreSQL coverage for approval rejection, current stock validation, interrupted retry, concurrent simulation, and durable audit."
+        "PostgreSQL coverage added for approval rejection, current stock validation, interrupted retry, concurrent simulation, and durable audit."
       ],
       "implementationCommit": "0d1b1b5c7cdaf38d6b49e38205b4edebece1278b",
       "mergedCommit": null
