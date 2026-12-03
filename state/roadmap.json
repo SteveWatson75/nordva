@@ -682,12 +682,13 @@
       ],
       "verificationCommands": ["npm run verify"],
       "status": "awaiting_review",
-      "attemptCount": 0,
+      "attemptCount": 1,
       "blocker": null,
       "issue": null,
       "pullRequest": "https://github.com/SteveWatson75/nordva/pull/17",
       "completionEvidence": [
-        "Typecheck and production build passed. Playwright covers cross-origin rejection and actionable errors plus reject flow in full CI."
+        "Typecheck and production build passed. Playwright covers cross-origin rejection and actionable errors plus reject flow in full CI.",
+        "Independent review identified PostgreSQL connection query overrides; demo URL now requires a loopback IP and disallows query options, with unit coverage."
       ],
       "implementationCommit": "f8a81aec2c6161b8849849afc231b90dda0fceac",
       "mergedCommit": null
