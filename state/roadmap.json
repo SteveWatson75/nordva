@@ -488,16 +488,17 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "awaiting_review",
+      "status": "completed",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
       "pullRequest": "https://github.com/SteveWatson75/nordva/pull/9",
       "completionEvidence": [
-        "13 focused commercial constraint tests passed; PR opened for independent review and full CI."
+        "13 focused commercial constraint tests passed; PR opened for independent review and full CI.",
+        "PR #9 cleared independent review and CI; merged main verify passed."
       ],
       "implementationCommit": "8a2af7ff88128506600f6a68b630e9174434d981",
-      "mergedCommit": null
+      "mergedCommit": "c30b51e9c70a902dd290ebf1b924b66aa7d16d2c"
     },
     {
       "id": "P05-01",
@@ -511,13 +512,15 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "pending",
-      "attemptCount": 0,
+      "status": "awaiting_review",
+      "attemptCount": 2,
       "blocker": null,
       "issue": null,
-      "pullRequest": null,
-      "completionEvidence": [],
-      "implementationCommit": null,
+      "pullRequest": "https://github.com/SteveWatson75/nordva/pull/10",
+      "completionEvidence": [
+        "Scoped reads, offline strategist, strict arguments, shared request call limit, configured read cancellation, and timeout tests."
+      ],
+      "implementationCommit": "d0c3c28ec5c38454c2c7456c5e4e3b29750845b0",
       "mergedCommit": null
     },
     {
