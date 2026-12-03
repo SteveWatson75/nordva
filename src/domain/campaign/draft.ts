@@ -63,3 +63,15 @@ export const campaignDraftSchema = z
   });
 
 export type CampaignDraft = z.infer<typeof campaignDraftSchema>;
+
+// This offline prototype only accepts approved copy. Future free-form text
+// requires a separate way to verify each claim against trusted evidence.
+export const offlineCampaignCopy = Object.freeze({
+  name: 'NORDVA stock reduction campaign',
+  emailSubject: 'Explore the NORDVA selection',
+  emailBody: 'Browse selected styles from NORDVA.',
+  pushCopy: 'Explore selected NORDVA styles.',
+  creativeBrief: 'Feature the selected styles and approved campaign terms.',
+  assumption: 'The supplied stock snapshot is the basis for this draft.',
+  risk: 'Stock and eligibility can change before approval.',
+});

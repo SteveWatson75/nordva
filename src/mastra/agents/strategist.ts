@@ -4,6 +4,7 @@ import { createTool } from '@mastra/core/tools';
 import { z } from 'zod';
 import {
   campaignDraftSchema,
+  offlineCampaignCopy,
   type CampaignDraft,
 } from '../../domain/campaign/draft.js';
 import { generateCommercialOptions } from '../../domain/commercial/options.js';
@@ -179,7 +180,7 @@ export async function generateOfflineCampaignDraft(
   const inventory = reads.inventory();
   const { proposal, strategy } = option;
   const draft: CampaignDraft = {
-    name: 'NORDVA stock reduction campaign',
+    name: offlineCampaignCopy.name,
     productIds: catalogue.products.map((product) => product.id),
     skuIds: proposal.skuIds,
     marketId: proposal.marketId,
@@ -189,16 +190,16 @@ export async function generateOfflineCampaignDraft(
     discountBps: proposal.discountBps,
     startsAt: proposal.startsAt,
     endsAt: proposal.endsAt,
-    emailSubject: 'Explore the NORDVA selection',
-    emailBody: 'Browse selected styles from NORDVA.',
-    pushCopy: 'Explore selected NORDVA styles.',
-    creativeBrief: 'Feature the selected styles and approved campaign terms.',
+    emailSubject: offlineCampaignCopy.emailSubject,
+    emailBody: offlineCampaignCopy.emailBody,
+    pushCopy: offlineCampaignCopy.pushCopy,
+    creativeBrief: offlineCampaignCopy.creativeBrief,
     evidence: inventory.map((row) => ({
       skuId: row.skuId,
       availableStock: row.availableStockUnits,
     })),
-    assumptions: ['The supplied stock snapshot is the basis for this draft.'],
-    risks: ['Stock and eligibility can change before approval.'],
+    assumptions: [offlineCampaignCopy.assumption],
+    risks: [offlineCampaignCopy.risk],
     successMetrics: ['units_sold', 'gross_profit', 'stock_reduction'],
   };
   const agent = createCampaignStrategist(reads, JSON.stringify(draft));
@@ -208,5 +209,117 @@ export async function generateOfflineCampaignDraft(
       structuredOutput: { schema: campaignDraftSchema },
     },
   );
-  return campaignDraftSchema.parse(result.object);
+  const verified = verifyCampaignDraft(snapshot, scope, result.object);
+  if (!verified.permitted)
+    throw new Error(`Campaign draft rejected: ${verified.reasons.join(', ')}`);
+  return verified.draft;
+}
+
+export type CampaignDraftRejection =
+  | 'invalid_output'
+  | 'invalid_snapshot'
+  | 'commercial_option_not_permitted'
+  | 'audience_not_approved'
+  | 'unverified_product'
+  | 'unverified_inventory'
+  | 'unverified_copy';
+
+function sameReferences(
+  actual: readonly string[],
+  expected: readonly string[],
+) {
+  const values = new Set(actual);
+  const required = new Set(expected);
+  return (
+    values.size === actual.length &&
+    required.size === expected.length &&
+    values.size === required.size &&
+    expected.every((value) => values.has(value))
+  );
+}
+
+/** The caller supplies authoritative scope; the draft never supplies policy or spend. */
+export function verifyCampaignDraft(
+  snapshot: unknown,
+  scope: StrategistScope,
+  candidate: unknown,
+):
+  | { permitted: true; draft: CampaignDraft }
+  | { permitted: false; reasons: CampaignDraftRejection[] } {
+  const parsed = campaignDraftSchema.safeParse(candidate);
+  if (!parsed.success) return { permitted: false, reasons: ['invalid_output'] };
+  const validatedSnapshot = retailDatasetSchema.safeParse(snapshot);
+  if (!validatedSnapshot.success)
+    return { permitted: false, reasons: ['invalid_snapshot'] };
+  const draft = parsed.data;
+  const reads = createStrategistReads(validatedSnapshot.data, scope);
+  const reasons: CampaignDraftRejection[] = [];
+
+  if (
+    !reads
+      .options()
+      .some(
+        ({ strategy, proposal }) =>
+          strategy === draft.strategy &&
+          proposal.discountBps === draft.discountBps &&
+          proposal.marketId === draft.marketId &&
+          proposal.startsAt === draft.startsAt &&
+          proposal.endsAt === draft.endsAt &&
+          sameReferences(draft.skuIds, proposal.skuIds) &&
+          sameReferences(draft.channels, proposal.channels),
+      )
+  )
+    reasons.push('commercial_option_not_permitted');
+
+  if (
+    !reads.segments().some((segment) => segment.id === draft.audienceSegmentId)
+  ) {
+    reasons.push('audience_not_approved');
+  }
+  const requestedSkus = new Set(draft.skuIds);
+  const catalogue = reads.products();
+  const linkedSkus = catalogue.skus.filter((sku) => requestedSkus.has(sku.id));
+  const linkedProducts = [...new Set(linkedSkus.map((sku) => sku.productId))];
+  if (
+    !sameReferences(
+      draft.skuIds,
+      linkedSkus.map((sku) => sku.id),
+    ) ||
+    !sameReferences(draft.productIds, linkedProducts)
+  ) {
+    reasons.push('unverified_product');
+  }
+  const stock = new Map(
+    reads
+      .inventory()
+      .filter((row) => requestedSkus.has(row.skuId))
+      .map((row) => [row.skuId, row.availableStockUnits]),
+  );
+  if (
+    !sameReferences(
+      draft.evidence.map((row) => row.skuId),
+      draft.skuIds,
+    ) ||
+    draft.evidence.some((row) => stock.get(row.skuId) !== row.availableStock)
+  ) {
+    reasons.push('unverified_inventory');
+  }
+
+  if (
+    draft.name !== offlineCampaignCopy.name ||
+    draft.emailSubject !== offlineCampaignCopy.emailSubject ||
+    draft.emailBody !== offlineCampaignCopy.emailBody ||
+    draft.pushCopy !== offlineCampaignCopy.pushCopy ||
+    draft.creativeBrief !== offlineCampaignCopy.creativeBrief ||
+    draft.assumptions.some(
+      (value) => value !== offlineCampaignCopy.assumption,
+    ) ||
+    draft.risks.some((value) => value !== offlineCampaignCopy.risk)
+  ) {
+    reasons.push('unverified_copy');
+  }
+
+  return reasons.length
+    ? { permitted: false, reasons }
+    : { permitted: true, draft };
 }
