@@ -17,6 +17,7 @@ const categories = {
   knitwear: 'Knitwear',
   outerwear: 'Outerwear',
 };
+const severityOrder = { high: 3, medium: 2, low: 1 };
 const count = new Intl.NumberFormat('en-GB');
 const decimal = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 1 });
 const keyOf = (item: RankedCandidate) => `${item.marketId}:${item.skuId}`;
@@ -85,7 +86,11 @@ function OpportunityDetail({ candidate }: { candidate: RankedCandidate }) {
       <h3>Why it ranks</h3>
       <ul className="evidence">
         {candidate.evidence.map((item) => (
-          <li key={item.code}>{item.detail}</li>
+          <li key={item.code}>
+            {item.code === 'inventory_value_at_risk' && item.metric !== null
+              ? `${new Intl.NumberFormat('en-GB', { style: 'currency', currency: data.markets.find((market) => market.id === candidate.marketId)?.currency ?? 'SEK' }).format(item.metric / 100)} of excess stock at cost`
+              : item.detail}
+          </li>
         ))}
       </ul>
       <BarChart
@@ -124,6 +129,14 @@ function App() {
     (!market || item.marketId === market) &&
     (!category || item.metrics.category === category);
   const candidates = ranking.candidates.filter(matches);
+  if (!market)
+    candidates.sort(
+      (a, b) =>
+        severityOrder[b.overstockSeverity] -
+          severityOrder[a.overstockSeverity] ||
+        b.excessInventoryUnits - a.excessInventoryUnits ||
+        keyOf(a).localeCompare(keyOf(b)),
+    );
   const excluded = ranking.excluded.filter(matches);
   const selected =
     candidates.find((item) => keyOf(item) === selectedKey) ?? candidates[0];
@@ -166,6 +179,7 @@ function App() {
             <label>
               Market{' '}
               <select
+                aria-label="Market"
                 value={market}
                 onChange={(event) => {
                   setMarket(event.target.value);
@@ -183,6 +197,7 @@ function App() {
             <label>
               Category{' '}
               <select
+                aria-label="Category"
                 value={category}
                 onChange={(event) => {
                   setCategory(event.target.value);
