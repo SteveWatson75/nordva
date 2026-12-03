@@ -301,3 +301,52 @@ footer {
     font-size: 22px;
   }
 }
+.campaign-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.primary {
+  background: var(--dark);
+  color: #fff;
+  border: 1px solid var(--dark);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.secondary {
+  margin-top: 0;
+}
+.campaign-preview {
+  background: #edf5ec;
+  margin: 16px 0;
+  padding: 14px;
+  border-radius: 6px;
+}
+.campaign-preview dl {
+  margin-bottom: 0;
+}
+.campaign-preview dd {
+  font-size: 14px;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+.campaign-error {
+  border-left: 3px solid #9a321f;
+  background: #fff0e8;
+  color: #7c2816;
+  padding: 9px;
+}
+.history-list {
+  padding-left: 18px;
+}
+.history-list time {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 8px;
+}
