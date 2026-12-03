@@ -91,7 +91,9 @@ describe('campaign strategist tools', () => {
 
   it('times out a pending provider and supplies an aborted signal', async () => {
     const source = reads();
-    const brand = vi.fn((_signal: AbortSignal) => new Promise<never>(() => {}));
+    const brand = vi.fn<(signal: AbortSignal) => Promise<never>>(
+      () => new Promise<never>(() => {}),
+    );
     await expect(
       createStrategistTools({ ...source, brand }).brand.execute?.({}),
     ).rejects.toThrow('timed out');
