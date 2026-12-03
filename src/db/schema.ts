@@ -1,5 +1,6 @@
 import {
   integer,
+  primaryKey,
   jsonb,
   pgTable,
   uuid,
@@ -23,3 +24,25 @@ export const campaignDrafts = pgTable('campaign_drafts', {
     .notNull()
     .defaultNow(),
 });
+
+export const campaignExecutions = pgTable('campaign_executions', {
+  draftId: text('draft_id')
+    .primaryKey()
+    .references(() => campaignDrafts.id),
+  receipt: jsonb('receipt').notNull(),
+});
+
+export const campaignReviewEvents = pgTable(
+  'campaign_review_events',
+  {
+    draftId: text('draft_id')
+      .notNull()
+      .references(() => campaignDrafts.id),
+    revision: integer('revision').notNull(),
+    actor: text('actor').notNull(),
+    action: text('action').notNull(),
+    digest: text('digest').notNull(),
+    recordedAt: timestamp('recorded_at', { withTimezone: true }).notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.draftId, table.revision] })],
+);
