@@ -71,3 +71,5 @@ P03-03 claimed on task/p03-03-inventory-regression using the exclusive local loc
 2026-12-03 — Reconciled merged PR #20 and opened PR #21 for P10. Added the deterministic campaign baseline, mock run telemetry, PostgreSQL tracing reuse and documented regression gates. Local verification passed with 115 unit tests. Independent review and full CI are pending.
 
 2026-12-03 — Reconciled merged PR #21. PR #22 documents enterprise integration and identity, operations and architecture alternatives, and gated production milestones. Local verification passed with 115 unit tests. Independent review and full CI are pending.
+
+2026-12-03 — Reconciled merged PR #22. PR #23 adds the deterministic demo check, seed/reset rehearsal, five-minute handover and architecture walkthrough. Local verification passed with 115 unit tests. Full CI will verify the clean PostgreSQL and Chromium journey. Live-model execution remains gated.
