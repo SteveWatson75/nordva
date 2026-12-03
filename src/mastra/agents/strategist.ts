@@ -192,9 +192,21 @@ function historicalAudience(reads: ReturnType<typeof createStrategistReads>) {
 const historyAssumption = (id: string) =>
   `Audience informed by simulated historical campaign ${id}.`;
 
+export interface OfflineDraftTelemetry {
+  model: 'mastra-v2-mock';
+  promptVersion: 'campaign-strategist-v1';
+  toolCalls: number;
+  inputTokens: number | null;
+  outputTokens: number | null;
+  estimatedCostUsd: 0;
+  latencyMs: number;
+  validationReasons: readonly string[];
+}
+
 export async function generateOfflineCampaignDraft(
   snapshot: unknown,
   scope: StrategistScope,
+  onTelemetry?: (sample: OfflineDraftTelemetry) => void,
 ): Promise<CampaignDraft> {
   const reads = createStrategistReads(snapshot, scope);
   const [option] = reads.options();
@@ -231,6 +243,7 @@ export async function generateOfflineCampaignDraft(
     successMetrics: ['units_sold', 'gross_profit', 'stock_reduction'],
   };
   const agent = createCampaignStrategist(reads, JSON.stringify(draft));
+  const started = performance.now();
   const result = await agent.generate(
     'Return the structured NORDVA campaign draft.',
     {
@@ -238,6 +251,16 @@ export async function generateOfflineCampaignDraft(
     },
   );
   const verified = verifyCampaignDraft(snapshot, scope, result.object);
+  onTelemetry?.({
+    model: 'mastra-v2-mock',
+    promptVersion: 'campaign-strategist-v1',
+    toolCalls: result.toolCalls.length,
+    inputTokens: result.usage.inputTokens ?? null,
+    outputTokens: result.usage.outputTokens ?? null,
+    estimatedCostUsd: 0,
+    latencyMs: performance.now() - started,
+    validationReasons: verified.permitted ? [] : verified.reasons,
+  });
   if (!verified.permitted)
     throw new Error(`Campaign draft rejected: ${verified.reasons.join(', ')}`);
   return verified.draft;

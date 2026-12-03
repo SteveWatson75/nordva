@@ -19,6 +19,7 @@ import {
   reviewTargetFor,
 } from '../mastra/workflows/campaign-approval.js';
 import { createCampaignDraftWorkflow } from '../mastra/workflows/campaign-draft.js';
+import { createLocalObservability } from '../mastra/observability.js';
 import { createCampaignExecution } from '../mastra/workflows/campaign-execution.js';
 import type { StrategistScope } from '../mastra/agents/strategist.js';
 
@@ -90,6 +91,7 @@ export function createCampaignConsole(databaseUrl: string) {
   });
   const app = new Mastra({
     storage,
+    observability: createLocalObservability(),
     workflows: {
       draft: createCampaignDraftWorkflow({
         ...drafts,
