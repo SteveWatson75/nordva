@@ -536,16 +536,17 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "awaiting_review",
+      "status": "completed",
       "attemptCount": 1,
       "blocker": null,
       "issue": null,
       "pullRequest": "https://github.com/SteveWatson75/nordva/pull/11",
       "completionEvidence": [
-        "Three focused tests passed, including repeated offline generation and malformed output rejection."
+        "Three focused tests passed, including repeated offline generation and malformed output rejection.",
+        "PR cleared independent review and full CI and merged."
       ],
       "implementationCommit": "5c9e78d1c3827ea651b9bd2fa57d6cab67d426e1",
-      "mergedCommit": null
+      "mergedCommit": "3a9691055118457dc9c6da424650e811d806db40"
     },
     {
       "id": "P05-03",
@@ -559,13 +560,15 @@
         "Relevant automated tests pass and scoped commit evidence is recorded."
       ],
       "verificationCommands": ["npm run verify"],
-      "status": "pending",
+      "status": "awaiting_review",
       "attemptCount": 0,
       "blocker": null,
       "issue": null,
-      "pullRequest": null,
-      "completionEvidence": [],
-      "implementationCommit": null,
+      "pullRequest": "https://github.com/SteveWatson75/nordva/pull/12",
+      "completionEvidence": [
+        "15 focused draft and tool tests and type checking passed, including seven deterministic grounding cases."
+      ],
+      "implementationCommit": "8bf8259137182fdd5f501bf728cad448dbfde57d",
       "mergedCommit": null
     },
     {
